@@ -46,6 +46,10 @@
     # Generic Wootings for snap Chromium (Ubuntu)
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31e3", TAG+="snap_chromium_chromedriver"
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31e3", TAG+="snap_chromium_chromium"
+
+    # Possible fix for ethernet problems
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x15f3", TEST=="link/l1_aspm", ATTR{link/l1_aspm}="0"
+
   '';
 
   hardware.wooting.enable = true;
