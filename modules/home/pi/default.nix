@@ -5,7 +5,7 @@
     package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pi-bin;
     mutableSettings = true;
     settings = {
-      defaultModel = "gpt-6.1-sol";
+      defaultModel = "gpt-6.2-sol";
       defaultProvider = "openai";
       hideThinkingBlock = false;
       npmCommand = [ "bun" ];
