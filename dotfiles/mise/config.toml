@@ -2,6 +2,7 @@
 codex = "latest"
 "npm:pele" = "latest"
 tuios = "latest"
+agy = "latest"
 
 
 [settings]
