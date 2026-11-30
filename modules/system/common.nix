@@ -20,6 +20,7 @@
       pkgs.ast-grep
       pkgs.curl
       pkgs.hyperfine
+      pkgs.socat
     ];
     variables.EDITOR = "vim";
   };

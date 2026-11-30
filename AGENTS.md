@@ -69,10 +69,14 @@ Run these commands from the repository root on the matching machine. First, swit
 
 ```sh
 mise trust ./mise.toml
+mise bootstrap repos apply --dry-run
+mise bootstrap repos apply
 mise bootstrap dotfiles apply --dry-run
-mise bootstrap dotfiles apply
+mise bootstrap --only repos,dotfiles
 mise bootstrap dotfiles status
 ```
+
+Mise copies the upstream Emacs startup files into `~/.emacs.d`, replacing any old startup symlinks without moving packages or runtime state. To update the checkout and refresh the copies, run `mise bootstrap --only repos,dotfiles --update`.
 
 `mise install` alone does not apply dotfiles.
 

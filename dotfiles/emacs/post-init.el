@@ -5,7 +5,3 @@
   :demand t
   :config
   (evil-mode 1))
-
-(use-package agent-shell
-  :ensure t
-  :commands agent-shell)

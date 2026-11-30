@@ -1,6 +1,9 @@
 [settings]
 dotfiles.root = "./dotfiles"
 
+[bootstrap.repos]
+"~/.local/share/minimal-emacs.d" = { url = "https://github.com/jamescherti/minimal-emacs.d.git" }
+
 [dotfiles]
 "~/.pi/agent/mcp.json" = "dotfiles/pi/agent/mcp.json"
 "~/.config/starship.toml" = "dotfiles/starship/starship.toml"
@@ -8,8 +11,9 @@ dotfiles.root = "./dotfiles"
 "~/.config/mise" = "dotfiles/mise"
 "~/.zshrc" = "dotfiles/zsh/zshrc"
 "~/.config/zsh/plugins.txt" = "dotfiles/zsh/plugins.txt"
-"~/.emacs.d/early-init.el" = "dotfiles/emacs/early-init.el"
-"~/.emacs.d/init.el" = "dotfiles/emacs/init.el"
+"~/.emacs.d/early-init.el" = { source = "~/.local/share/minimal-emacs.d/early-init.el", mode = "copy" }
+"~/.emacs.d/init.el" = { source = "~/.local/share/minimal-emacs.d/init.el", mode = "copy" }
+"~/.emacs.d/post-early-init.el" = "dotfiles/emacs/post-early-init.el"
 "~/.emacs.d/post-init.el" = "dotfiles/emacs/post-init.el"
 "~/.bashrc" = "dotfiles/bash/bashrc"
 "~/.bash_profile" = "dotfiles/bash/bash_profile"
