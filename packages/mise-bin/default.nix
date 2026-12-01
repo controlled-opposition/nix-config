@@ -6,15 +6,15 @@
   installShellFiles,
 }:
 let
-  version = "2026.11.14";
+  version = "2026.12.0";
   sources = {
     x86_64-linux = fetchurl {
       url = "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64-musl.tar.gz";
-      hash = "sha256-hqXD2M89YrRaEN3Wr+giW62pQj5RfsjffViap9AsFx0=";
+      hash = "sha256-Ga1F9rU6kNituNy7GjOs3rIno+aHdwyFIEvqUlnEK1I=";
     };
     aarch64-darwin = fetchurl {
       url = "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-arm64.tar.gz";
-      hash = "sha256-dv8onl7y/97sVK11J1eV0+BWmct0ufL2VmUtPR3dfRE=";
+      hash = "sha256-lfyx74lGhZCAgCfL5fJ0uDF8QntzDMClpsy33v1HZ0o=";
     };
   };
   system = stdenvNoCC.hostPlatform.system;
