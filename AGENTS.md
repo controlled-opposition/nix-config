@@ -1,92 +1,75 @@
 # Repository instructions
 
-## Repository conventions
+## Rules
 
 - Preserve unrelated working-tree changes.
-- Put machine settings in `hosts/<name>/`. Name each host directory after its exported configuration key.
-- Put user settings in `home/<user>/`. Name each user directory after its `home-manager.users` key.
-- Assemble features and users in each host's `default.nix`. Do not assemble them in `flake.nix`.
-- Define flake outputs in flake-parts modules under `modules/flake/`. Import those modules from `flake.nix`. Put per-system outputs in `perSystem` and configurations in `flake`.
-- Put shared system modules in `modules/system/`, NixOS-only modules in `modules/nixos/`, and Home Manager modules in `modules/home/`. Import modules explicitly.
-- Manage zsh and Emacs startup files with [`mise.toml`](./mise.toml) and [`dotfiles/`](./dotfiles/). Keep Emacs packages and runtime state machine-local.
-- Manage Pi settings with Home Manager. Manage Pi's `mcp.json` with mise. Install executables with NixOS, nix-darwin, or Home Manager. Keep credentials, sessions, and downloaded packages machine-local. Add Pi extensions only when requested.
-- Edit `AGENTS.md` when appropriate. Do not add content to `README.md`; formatting it is allowed. Add other documentation only when explicitly requested. Keep documentation minimal. Link to configuration files instead of copying option or shortcut lists.
-- Before running a version-control command, check for `.jj/`. In a colocated Jujutsu repository, use `jj`, not Git. This rule includes status, diffs, commits, and history changes.
-- Do not add comments to code unless asked.
+- Check for `.jj/` before running VCS commands; in a colocated Jujutsu repo, use `jj`, not `git` (status, diffs, commits, history).
+- Do not add code comments unless asked.
+- Do not add content to `README.md` (formatting is fine). Add other docs only when requested; link to config files instead of duplicating options or shortcuts.
+- Update `AGENTS.md` when hosts, layout, or validation commands change.
+- Never activate a configuration on a different machine.
 
-## Validate changes
+## Layout
 
-Run all commands from the repository root. Prefer [`nh`](https://github.com/nix-community/nh) whenever it supports the operation; use Nix or mise directly otherwise.
+| Path | Purpose |
+| --- | --- |
+| `hosts/<name>/` | Machine settings (named after exported config key); assemble features and users in `default.nix`, not `flake.nix` |
+| `home/<user>/` | User settings (named after `home-manager.users` key) |
+| `modules/flake/` | flake-parts modules imported from `flake.nix` (`perSystem` for per-system outputs, `flake` for configurations) |
+| `modules/system/`, `modules/nixos/`, `modules/home/` | Shared system, NixOS-only, and Home Manager modules (import explicitly) |
+| `packages/` | Release-pinned packages; each must define `passthru.updateScript` |
+| [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/) | zsh/Emacs startup files and Pi's `mcp.json` |
 
-1. Run `nix fmt` to format the repository. [`flake.nix`](./flake.nix) configures treefmt-nix.
-2. Run `rg --files -0 -g '*.nix' | xargs -0 nil diagnostics --deny-warnings --` to check all Nix files for static errors and warnings.
-3. Run `nix flake check` to verify formatting.
-4. Evaluate each affected host or standalone Home Manager configuration. Do not activate it during evaluation.
+- Keep Emacs packages/runtime state and Pi credentials/sessions/downloaded packages machine-local.
+- Manage Pi settings with Home Manager; install executables with NixOS, nix-darwin, or Home Manager; add Pi extensions only when requested.
 
-```sh
-nix eval .#nixosConfigurations.citrus.config.system.build.toplevel.drvPath
-nix eval .#nixosConfigurations.rubus.config.system.build.toplevel.drvPath
-nix eval .#darwinConfigurations.malus.config.system.build.toplevel.drvPath
-nix eval '.#homeConfigurations."rick@citrus".activationPackage.drvPath'
-nix eval '.#homeConfigurations."weasel@rubus".activationPackage.drvPath'
-nix eval '.#homeConfigurations."everick@malus".activationPackage.drvPath'
-```
+## Hosts
 
-There is no separate test suite.
+| Host | System config | Home config | System switch |
+| --- | --- | --- | --- |
+| `citrus` | `nixosConfigurations.citrus` | `rick@citrus` | `nh os switch . -H citrus` |
+| `rubus` | `nixosConfigurations.rubus` | `weasel@rubus` | `nh os switch . -H rubus` |
+| `malus` | `darwinConfigurations.malus` | `everick@malus` | `nh darwin switch . -H malus` |
 
-## Activate on the matching machine
+## Validate
 
-Never activate a configuration on another machine. System and standalone Home Manager activations are separate. Switch the system before the matching user configuration. Run `nh` without `sudo`; it handles privilege escalation.
+Run from the repository root (no separate test suite):
 
-```sh
-# citrus
-nh os switch . -H citrus
-nh home switch . -c 'rick@citrus' -b backup
+1. `nix fmt` (treefmt-nix via [`flake.nix`](./flake.nix))
+2. `rg --files -0 -g '*.nix' | xargs -0 nil diagnostics --deny-warnings --`
+3. `nix flake check`
+4. Evaluate affected configs without activating:
+   - System: `nix eval .#<system-config>.config.system.build.toplevel.drvPath`
+   - Home: `nix eval '.#homeConfigurations."<home-config>".activationPackage.drvPath'`
 
-# rubus
-nh os switch . -H rubus
-nh home switch . -c 'weasel@rubus' -b backup
+## Activate (matching machine only)
 
-# malus
-nh darwin switch . -H malus
-nh home switch . -c 'everick@malus' -b backup
-```
+Prefer [`nh`](https://github.com/nix-community/nh) when supported; run without `sudo`. Switch system before Home Manager, then apply mise dotfiles.
 
-Enable `nix-command` and `flakes` in the Nix configuration before using these commands. Review activation output for errors. Then [apply mise dotfiles](#apply-mise-dotfiles) for the matching user.
+- System: see **Hosts** table above
+- Home: `nh home switch . -c '<home-config>' -b backup`
 
-## Update dependencies
+### Apply mise dotfiles
 
-1. Run `nix flake metadata` to inspect pins.
-2. Run `mise run update` to update all flake inputs and the release-pinned packages in [`packages/`](./packages/). To update selected inputs instead, run `nix flake update nixpkgs home-manager`.
-3. Review the `flake.lock` and `packages/` diffs.
-4. Before activation, [evaluate affected configurations](#validate-changes).
-
-Give each package in `packages/` a `passthru.updateScript`. The `update` task in [`mise.toml`](./mise.toml) runs each script.
-
-## Apply mise dotfiles
-
-Run these commands from the repository root on the matching machine. First, switch Home Manager so it releases any old links. Inspect and back up conflicting targets before applying dotfiles. Avoid `--force` on unmanaged files.
+Switch Home Manager first so it releases old links. Inspect/back up conflicts before applying; avoid `--force` on unmanaged files. (`mise install` alone does not apply dotfiles.)
 
 ```sh
 mise trust ./mise.toml
-mise bootstrap repos apply --dry-run
-mise bootstrap repos apply
-mise bootstrap dotfiles apply --dry-run
-mise bootstrap --only repos,dotfiles
+mise bootstrap repos apply --dry-run && mise bootstrap repos apply
+mise bootstrap dotfiles apply --dry-run && mise bootstrap --only repos,dotfiles
 mise bootstrap dotfiles status
 ```
 
-Mise copies the upstream Emacs startup files into `~/.emacs.d`, replacing any old startup symlinks without moving packages or runtime state. To update the checkout and refresh the copies, run `mise bootstrap --only repos,dotfiles --update`.
+To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packages or runtime state:
+`mise bootstrap --only repos,dotfiles --update`
 
-`mise install` alone does not apply dotfiles.
+## Update dependencies
 
-## Commit and review
+1. `nix flake metadata`
+2. `mise run update` (updates all flake inputs and `packages/` via `passthru.updateScript`), or `nix flake update <inputs...>` for selected inputs
+3. Review `flake.lock` and `packages/` diffs, then run **Validate**
 
-Use short, lower-case, imperative commit subjects, such as `add desktop packages`. Keep commits focused.
+## Commits and PRs
 
-In pull requests:
-
-- Name the affected hosts and users.
-- Summarize behavior and pin changes.
-- List validation or rebuild commands.
-- Add screenshots only for visible desktop, editor, or wallpaper changes.
+- Commit subjects: short, lower-case, imperative (e.g., `add desktop packages`), focused.
+- PRs: name affected hosts/users, summarize behavior and pin changes, list validation/rebuild commands, and add screenshots only for visible desktop/editor/wallpaper changes.
