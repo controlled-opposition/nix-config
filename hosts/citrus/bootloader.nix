@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ inputs, ... }:
 
 {
   boot.loader = {
@@ -6,9 +6,7 @@
     efi.canTouchEfiVariables = true;
   };
 
-  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
-
   services.bootvine.enable = true;
 
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-zen4;
+  boot.kernelPackages = inputs.chaotic.legacyPackages.x86_64-linux.linuxPackages_cachyos-lto-znver4;
 }
