@@ -7,16 +7,16 @@
   callPackage,
 }:
 let
-  version = "2.1.336";
+  version = "2.1.337";
   baseUrl = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases";
   sources = {
     x86_64-linux = fetchurl {
       url = "${baseUrl}/${version}/linux-x64/claude";
-      hash = "sha256-XTQEFl284nmeUjdTYaNwQVHJJ82xx9K0LseEeqIfJto=";
+      hash = "sha256-4QL1dSAZZXR3oPOfnI7tK6t7+Z5q275L4Q+TmomQ4oI=";
     };
     aarch64-darwin = fetchurl {
       url = "${baseUrl}/${version}/darwin-arm64/claude";
-      hash = "sha256-X/fRMuprTHvteebVHWF1hafj3SS2m+xVkE++1oXkd3I=";
+      hash = "sha256-dbUan27DQYZZVEeajqIJbkgxIigWcStRuzKs4e5FZX8=";
     };
   };
   system = stdenvNoCC.hostPlatform.system;

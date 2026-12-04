@@ -38,9 +38,9 @@
   },
   "determinate": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/3.24.4/01a23c05-dd52-7a02-8081-97ac861da5a7/source.tar.gz?rev=aeef61335cc78ee07f1daf14df6d7bb974707ee3&revCount=459",
-    "narHash": "sha256-lUfjGFpzjALy6Ac2XvkVfYKkXJnUoh+z108wxTtr3BA=",
-    "lastModified": 1796303348
+    "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/3.24.5/01a242ec-eaa5-7693-a078-2a3e09434a17/source.tar.gz?rev=74beb03c2e07da1c2d34380d19b9c4fcf9e1d655&revCount=460",
+    "narHash": "sha256-9fDojxDYOxz3cHePIJUJZyshsix1+K8nl1OSpHkJjQk=",
+    "lastModified": 1796419154
   },
   "flake-parts": {
     "type": "tarball",
@@ -60,9 +60,9 @@
     "type": "git",
     "url": "https://github.com/Froststrap/Froststrap",
     "ref": "HEAD",
-    "rev": "3085a2c9cfea062b43fe4692ff5b4ad13e3b43ab",
-    "narHash": "sha256-eZZOgkMY6ZXfZIER18U4dh0RKeX07xTnyw6PDr4jLT0=",
-    "lastModified": 1796351997,
+    "rev": "d1115c2c52e5c3af619c55b5ab2a8711e65a89a5",
+    "narHash": "sha256-C/RA4WmNfDZw/oOszx9G1IsneNMtkPInG62IsQtdChU=",
+    "lastModified": 1796399067,
     "submodules": true
   },
   "helium-flake": {
@@ -75,20 +75,20 @@
   },
   "home-manager": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7673+rev-782454e2b534532bf0dfbd23227cd9c98a7a7f28/01a23c65-ea93-77e1-abf9-918e053c2a00/source.tar.gz?rev=782454e2b534532bf0dfbd23227cd9c98a7a7f28&revCount=7673",
-    "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
-    "lastModified": 1796309643
+    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7674+rev-d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c/01a241dc-75d3-7401-bb2e-d5c5a92598ea/source.tar.gz?rev=d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c&revCount=7674",
+    "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
+    "lastModified": 1796401298
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "5708bce556548e314daa7c74bd791af8213092ed",
-    "narHash": "sha256-fw4sOtdClgUQYJKidujeTduPGqJWOSmjds3zZKU3xhE=",
-    "lastModified": 1796354175,
+    "rev": "8b254a906c8b29c6217ed0b43abbeb8551511e28",
+    "narHash": "sha256-ohqaH8qCdJQ7sWyDlBjMuU4oEA9pY9aNAQHsHPRJuGc=",
+    "lastModified": 1796419806,
     "archive": {
-      "hash": "sha256-9aIf4ljNlsQdJWA0XWrMvJbj+V2gZIYI+vhRh37INHw=",
-      "outHash": "sha256-vZGhO1r545/DO39vKRETFZabWBCaQ2+dB1BPGXjxH4I="
+      "hash": "sha256-YNHLNmFGsjdQfRVIwDBaxLbW5ciQCgUQOvLEPZMdcGI=",
+      "outHash": "sha256-IT15isearo3G9BaJwbhxs6uJdwVdfTnQVmGWKAuOLJE="
     },
     "public": true
   },
@@ -96,12 +96,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "1c823864eca9af4246cfdc335d88ed035ab99e76",
-    "narHash": "sha256-TN8e7qV/Lm2owEVgYAY4UiXS6l8Lb92CxG3kB2BZU2Q=",
-    "lastModified": 1796353079,
+    "rev": "a8a4f42ca8369dd9d6ec5bfbc3df484236dcc0a5",
+    "narHash": "sha256-/hK0QnDUQnpQN6YIwrCZUJ3Wb9xrkqmkhlBv5qjoiKo=",
+    "lastModified": 1796421391,
     "archive": {
-      "hash": "sha256-CXLL5dICs9XZmAAOm/rYhCz+mF8oaSlTwKrbarQjJl4=",
-      "outHash": "sha256-1cw71/t8E9RX/QN+C/K5DfbhpYnsgyyUEcPhLO9FvVg="
+      "hash": "sha256-ouwWJEjhG4wbiw6uw3ThVF2zQ/+sNoD72Qk317I+WE4=",
+      "outHash": "sha256-CRkgwfHDR6g9IxIIo+iOgaNqkO2de9l5bpc/F6eKs0I="
     },
     "public": true
   },
@@ -175,9 +175,10 @@
     "type": "github",
     "owner": "quadrahq",
     "repo": "quadra",
-    "rev": "b020ee4f8ea74f6d8ecce28f432b73a000f3717c",
-    "narHash": "sha256-y/HiTHbd/DqpUUNZEOtE5pO8hrP8EBZiqzPx5D5lkIU=",
-    "lastModified": 1796116893
+    "rev": "83fc048ab658a2a1118548e5550717462f038a3f",
+    "narHash": "sha256-s2ueNj74sTbzRQidEOrJeaqss6QtBe3TobOQ9ZrHjTQ=",
+    "lastModified": 1796383862,
+    "public": true
   },
   "tack": {
     "type": "github",
