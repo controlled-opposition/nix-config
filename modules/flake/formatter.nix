@@ -11,7 +11,10 @@
       taplo.enable = true;
     };
     settings = {
-      global.excludes = [ ".tack/default.nix" ];
+      global.excludes = [
+        ".tack/default.nix"
+        ".tack/pins.lock.json"
+      ];
       formatter.biome.options = [ "--error-on-warnings" ];
     };
   };
