@@ -6,7 +6,7 @@
   callPackage,
 }:
 let
-  version = "0.8.0";
+  version = "0.9.0";
 in
 stdenvNoCC.mkDerivation {
   pname = "omniwm-bin";
@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/OmniNull/OmniWM/releases/download/v${version}/OmniWM-v${version}.zip";
-    hash = "sha256-b3+z4hHeOoPncrExgAaAyz0g1MY4gRofAhIP0iXwPMc=";
+    hash = "sha256-yASw8mAXBvRs58Ue3xcy1Kjh4R0INDnNnsOZqyqCkVc=";
   };
 
   sourceRoot = "OmniWM.app";

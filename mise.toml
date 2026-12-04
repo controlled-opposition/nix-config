@@ -20,4 +20,4 @@ dotfiles.root = "./dotfiles"
 
 [tasks.update]
 description = "Update Tack pins and packages"
-run = ["nix run .#tack -- update", "nix run .#update"]
+run = ["tack update", "nix run .#update"]
