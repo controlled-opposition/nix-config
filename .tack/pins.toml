@@ -60,6 +60,7 @@ url = "github:nix-community/NixOS-WSL"
 
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+patches = ["https://github.com/NixOS/nixpkgs/pull/596428"]
 
 [inputs.quadra]
 url = "github:quadrahq/quadra"
