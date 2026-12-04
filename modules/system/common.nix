@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   nixpkgs.config.allowUnfree = true;
   nix = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
@@ -21,6 +26,7 @@
       pkgs.curl
       pkgs.hyperfine
       pkgs.socat
+      inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.tack
     ];
     variables.EDITOR = "vim";
   };

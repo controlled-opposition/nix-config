@@ -19,5 +19,5 @@ dotfiles.root = "./dotfiles"
 "~/.bash_profile" = "dotfiles/bash/bash_profile"
 
 [tasks.update]
-description = "Update flake inputs and packages"
-run = ["nix flake update", "nix run .#update"]
+description = "Update Tack pins and packages"
+run = ["nix run .#tack -- update", "nix run .#update"]

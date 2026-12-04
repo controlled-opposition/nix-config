@@ -1,7 +1,15 @@
+{ inputs, ... }:
 {
   perSystem =
-    { config, pkgs, ... }:
     {
+      config,
+      pkgs,
+      system,
+      ...
+    }:
+    {
+      apps.tack.program = inputs.tack.packages.${system}.tack;
+
       devShells.default = pkgs.mkShell {
         packages = [
           pkgs.bun

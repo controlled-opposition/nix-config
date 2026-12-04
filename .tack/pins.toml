@@ -1,0 +1,72 @@
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs.bootvine]
+url = "git+https://codeberg.org/wvhulle/bootvine"
+
+[inputs.chaotic]
+url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
+exclude_follow = ["nixpkgs"]
+
+[inputs.determinate]
+url = "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz"
+exclude_follow = ["nixpkgs"]
+
+[inputs.flake-parts]
+url = "https://flakehub.com/f/hercules-ci/flake-parts/*.tar.gz"
+
+[inputs.flake-parts.follows]
+nixpkgs-lib = "nixpkgs"
+
+[inputs.flyline]
+url = "github:HalFrgrd/flyline"
+
+[inputs.froststrap]
+url = "git+https://github.com/Froststrap/Froststrap"
+submodules = true
+exclude_follow = ["nixpkgs"]
+
+[inputs.helium-flake]
+url = "github:amaanq/helium-flake"
+
+[inputs.home-manager]
+url = "https://flakehub.com/f/nix-community/home-manager/0.1.tar.gz"
+
+[inputs.homebrew-cask]
+url = "github:homebrew/homebrew-cask"
+type = "fetch"
+
+[inputs.homebrew-core]
+url = "github:homebrew/homebrew-core"
+type = "fetch"
+
+[inputs.laminix]
+url = "github:jackboykin/laminix"
+
+[inputs.nix-darwin]
+url = "https://flakehub.com/f/nix-darwin/nix-darwin/0.1.tar.gz"
+
+[inputs.nix-flatpak]
+url = "https://flakehub.com/f/gmodena/nix-flatpak/*.tar.gz"
+
+[inputs.nix-homebrew]
+url = "github:zhaofengli/nix-homebrew"
+
+[inputs.nix-wrapper-modules]
+url = "github:nix-community/nix-wrapper-modules"
+
+[inputs.nixos-wsl]
+url = "github:nix-community/NixOS-WSL"
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+
+[inputs.quadra]
+url = "github:quadrahq/quadra"
+
+[inputs.tack]
+url = "github:manic-systems/tack/v2.0.0"
+exclude_follow = ["nixpkgs"]
+
+[inputs.treefmt-nix]
+url = "https://flakehub.com/f/numtide/treefmt-nix/*.tar.gz"

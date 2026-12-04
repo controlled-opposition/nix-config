@@ -10,6 +10,9 @@
       statix.enable = true;
       taplo.enable = true;
     };
-    settings.formatter.biome.options = [ "--error-on-warnings" ];
+    settings = {
+      global.excludes = [ ".tack/default.nix" ];
+      formatter.biome.options = [ "--error-on-warnings" ];
+    };
   };
 }

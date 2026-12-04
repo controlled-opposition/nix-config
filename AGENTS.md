@@ -15,6 +15,7 @@
 | --- | --- |
 | `hosts/<name>/` | Machine settings (named after exported config key); assemble features and users in `default.nix`, not `flake.nix` |
 | `home/<user>/` | User settings (named after `home-manager.users` key) |
+| [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver; `flake.nix` exposes the outputs without managing dependencies |
 | `modules/flake/` | flake-parts modules imported from `flake.nix` (`perSystem` for per-system outputs, `flake` for configurations) |
 | `modules/system/`, `modules/nixos/`, `modules/home/` | Shared system, NixOS-only, and Home Manager modules (import explicitly) |
 | `packages/` | Release-pinned packages; each must define `passthru.updateScript` |
@@ -65,9 +66,11 @@ To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packag
 
 ## Update dependencies
 
-1. `nix flake metadata`
-2. `mise run update` (updates all flake inputs and `packages/` via `passthru.updateScript`), or `nix flake update <inputs...>` for selected inputs
-3. Review `flake.lock` and `packages/` diffs, then run **Validate**
+1. `nix run .#tack -- look` to preview pin updates.
+2. `mise run update` updates all Tack pins and `packages/` via `passthru.updateScript`. For selected pins, run `nix run .#tack -- update <pins...>`.
+3. Review [`.tack/pins.lock.json`](./.tack/pins.lock.json) and `packages/` diffs, then run **Validate**.
+
+When changing the Tack version in [`.tack/pins.toml`](./.tack/pins.toml), update the `tack` pin and refresh the resolver with `nix run .#tack -- init --resolver`.
 
 ## Commits and PRs
 
