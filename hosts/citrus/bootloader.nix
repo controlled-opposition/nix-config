@@ -54,6 +54,5 @@ in
     {
       boot.kernelPackages = lib.mkForce kernelPackages;
       system.modulesTree = lib.mkForce [ indexedModules ];
-      environment.systemPackages = [ pkgs.epic-games-launcher ];
     };
 }

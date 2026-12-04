@@ -6,6 +6,7 @@
       inherit (pkgs) lib;
       allPackages = {
         claude-code-bin = pkgs.callPackage ../../packages/claude-code-bin { };
+        epic-games-launcher = pkgs.callPackage ../../packages/epic-games-launcher { };
         herdr-app-bin = pkgs.callPackage ../../packages/herdr-app-bin { };
         herdr-bin = pkgs.callPackage ../../packages/herdr-bin { };
         mise-bin = pkgs.callPackage ../../packages/mise-bin { };

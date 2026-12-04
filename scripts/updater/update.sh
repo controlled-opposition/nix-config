@@ -1,4 +1,4 @@
-usage="usage: update-package <github|claude|herdr-app> <file> [owner/repo]"
+usage="usage: update-package <github|claude|epic|herdr-app> <file> [owner/repo]"
 
 die() {
   printf '%s\n' "${file:+$file: }$*" >&2
@@ -84,8 +84,26 @@ herdr_app() {
     '
 }
 
+epic() {
+  local base=https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2
+  local suffix=/Linux/EpicGamesLauncher-x86_64.AppImage
+  local redirect url encoded_version checksum
+  redirect=$(curl --fail --silent --show-error --head --max-time 30 \
+    --output /dev/null --write-out '%{redirect_url}' \
+    https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.AppImage) ||
+    die "failed to resolve the Epic Games Launcher download"
+  url=${redirect%%\?*}
+  encoded_version=${url#"$base/"}
+  encoded_version=${encoded_version%"$suffix"}
+  [[ $url == "$base/$encoded_version$suffix" && $encoded_version =~ ^[0-9]+\.[0-9]+\.[0-9]+%2Bg[0-9a-f]+$ ]] ||
+    die "unexpected Epic Games Launcher URL: $url"
+  checksum=$(curl --fail --silent --show-error --location --max-time 600 "$url" | sha256sum) ||
+    die "failed to hash $url"
+  printf '%s\n%s\t%s\n' "${encoded_version/\%2B/+}" "$suffix" "${checksum%% *}"
+}
+
 case ${1:-}:$# in
-  github:3 | claude:2 | herdr-app:2) ;;
+  github:3 | claude:2 | epic:2 | herdr-app:2) ;;
   *) die "$usage" ;;
 esac
 
@@ -96,6 +114,7 @@ original=$source
 case $1 in
   github) rows=$(github "$3") label=$3 ;;
   claude) rows=$(claude) label=claude-code-bin ;;
+  epic) rows=$(epic) label=epic-games-launcher ;;
   herdr-app) rows=$(herdr_app) label=herdr-app-bin ;;
 esac
 
