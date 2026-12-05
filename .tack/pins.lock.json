@@ -32,9 +32,9 @@
   },
   "chaotic": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/chaotic-cx/nyx/0.1.8993+rev-3acdd6f1541825bc7aa5188231eb92d1e2ec6d11/01a23eda-ad15-7ab0-9fd0-642cc3979b89/source.tar.gz?rev=3acdd6f1541825bc7aa5188231eb92d1e2ec6d11&revCount=8993",
-    "narHash": "sha256-QPI0gYQ2nfHwLnHi52YsxKhdioaLMA1uHFtBHqKR0gc=",
-    "lastModified": 1796350849
+    "url": "https://api.flakehub.com/f/pinned/chaotic-cx/nyx/0.1.9045+rev-39d23186536d139c23f33529a9a03286f13e725b/01a24600-cebe-7b60-ad5d-c7d16dc469d1/source.tar.gz?rev=39d23186536d139c23f33529a9a03286f13e725b&revCount=9045",
+    "narHash": "sha256-oNGaeJHqu9IIrEIdYq4rcuG/pP8Bw+CxCmpRCwsw8B0=",
+    "lastModified": 1796470789
   },
   "determinate": {
     "type": "tarball",
@@ -60,35 +60,36 @@
     "type": "git",
     "url": "https://github.com/Froststrap/Froststrap",
     "ref": "HEAD",
-    "rev": "d1115c2c52e5c3af619c55b5ab2a8711e65a89a5",
-    "narHash": "sha256-C/RA4WmNfDZw/oOszx9G1IsneNMtkPInG62IsQtdChU=",
-    "lastModified": 1796399067,
+    "rev": "f543b7712e5f42259b8d17eca90b4f8c7e68d284",
+    "narHash": "sha256-DOGR3oC7cSeUaHfJXrvJQjR4V08vWtUzzv2lxYl9azc=",
+    "lastModified": 1796484871,
     "submodules": true
   },
   "helium-flake": {
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "29b049bccaec988bc3b784b53dc338223ef796e1",
-    "narHash": "sha256-3QpIqM7x31/6oApWcbkggLuuSMJ02ocYjVa56rTazco=",
-    "lastModified": 1796304847
+    "rev": "7f4d3fce43fefc6e86ad6fff2f3a98f72f730263",
+    "narHash": "sha256-vQ8pvniB8O4lmnbnRLSdNwftScdDo4R8bjow/batupg=",
+    "lastModified": 1796457409,
+    "public": true
   },
   "home-manager": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7674+rev-d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c/01a241dc-75d3-7401-bb2e-d5c5a92598ea/source.tar.gz?rev=d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c&revCount=7674",
-    "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
-    "lastModified": 1796401298
+    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7675+rev-40c962e04f1b4b9cc9d3c2cbffd353671569e064/01a24457-da6b-7bf0-a483-786f9c1d3871/source.tar.gz?rev=40c962e04f1b4b9cc9d3c2cbffd353671569e064&revCount=7675",
+    "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
+    "lastModified": 1796442939
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "bf28601af7de12ceb06e941560e334f1bac5663c",
-    "narHash": "sha256-y92U4WsPSkxI315kpdg2HJXOafk7w9EcpXXY37Qzxhk=",
-    "lastModified": 1796427650,
+    "rev": "b6570f9792c15ab5601cc5d952efd53316c15958",
+    "narHash": "sha256-yzdinEd/CBgqKsnUFhJ5G25sOMKgzGOPAdr4tIomEkg=",
+    "lastModified": 1796491015,
     "archive": {
-      "hash": "sha256-qINa2VLwNGMHRWi6yVpqXKkK+QtQg1sjj2exCS08/AQ=",
-      "outHash": "sha256-AWE223VXSsCTqNMCN3thIR5YI4y6D/80eGzkGcdOYrA="
+      "hash": "sha256-s/I22y3xZDc6R/I7vT6ZZZc+FZ4RN0kgDqxlzfWVxHQ=",
+      "outHash": "sha256-aFv1xIpb8u2ifM3A72xTzM9f22CXanv3/A37BGv47MI="
     },
     "public": true
   },
@@ -96,12 +97,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "568943b08fdfd6c7a777fd04f1bc0646996b473f",
-    "narHash": "sha256-/Iq1x8XzCDnL/dxvi17MZY4xI87zSMyt4wt+LJdXEAI=",
-    "lastModified": 1796423405,
+    "rev": "83397e106c107f5714f896437ade5a5accd0fd14",
+    "narHash": "sha256-qAvVo4QiZ1smCh+gYQdM7QhurYIoZhBMZAASrCZ+26M=",
+    "lastModified": 1796494701,
     "archive": {
-      "hash": "sha256-/OttxAhRRUsVeG4/XiPBmY+FFqTr3NcOPw9tqIUiTks=",
-      "outHash": "sha256-0SV5mGqXt0dllICR6JtQxQbFWl/rhT/dQd249zZ/0lM="
+      "hash": "sha256-/EyRaOJTyAWirtDYw0pXCj61ylypubCmXREggt1U4e0=",
+      "outHash": "sha256-CXmWFDhYX8rBa0cwPqXMD8gaUGKEn+TSMIKcqy4kmJ0="
     },
     "public": true
   },
