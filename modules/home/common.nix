@@ -13,8 +13,6 @@
     ./pi
   ];
 
-  home.backupFileExtension = "backup";
-
   home.packages = [
     pkgs.bun
     pkgs.nodejs

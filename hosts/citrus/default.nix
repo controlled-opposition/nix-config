@@ -5,8 +5,10 @@
     inputs.laminix.nixosModules.default
     inputs.bootvine.nixosModules.default
     inputs.flyline.nixosModules.default
+    inputs.home-manager.nixosModules.home-manager
     ../../modules/system/common.nix
     ../../modules/system/fonts
+    ../../modules/system/home-manager.nix
 
     ./bootloader.nix
     ./configuration.nix
@@ -21,4 +23,6 @@
     ./peripherals.nix
     ./users.nix
   ];
+
+  home-manager.users.rick = import ../../home/rick;
 }

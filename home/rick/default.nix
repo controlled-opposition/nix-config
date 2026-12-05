@@ -7,8 +7,6 @@
   ];
 
   home = {
-    username = "rick";
-    homeDirectory = "/home/rick";
     stateVersion = "26.05";
 
     packages = builtins.attrValues {

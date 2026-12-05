@@ -26,11 +26,11 @@
 
 ## Hosts
 
-| Host | System config | Home config | System switch |
+| Host | System config | Home Manager user | System switch |
 | --- | --- | --- | --- |
-| `citrus` | `nixosConfigurations.citrus` | `rick@citrus` | `nh os switch . -H citrus` |
-| `rubus` | `nixosConfigurations.rubus` | `weasel@rubus` | `nh os switch . -H rubus` |
-| `malus` | `darwinConfigurations.malus` | `everick@malus` | `nh darwin switch . -H malus` |
+| `citrus` | `nixosConfigurations.citrus` | `rick` | `nh os switch . -H citrus` |
+| `rubus` | `nixosConfigurations.rubus` | `weasel` | `nh os switch . -H rubus` |
+| `malus` | `darwinConfigurations.malus` | `everick` | `nh darwin switch . -H malus` |
 
 ## Validate
 
@@ -41,18 +41,15 @@ Run from the repository root (no separate test suite):
 3. `nix flake check`
 4. Evaluate affected configs without activating:
    - System: `nix eval .#<system-config>.config.system.build.toplevel.drvPath`
-   - Home: `nix eval '.#homeConfigurations."<home-config>".activationPackage.drvPath'`
+   - Home: `nix eval .#<system-config>.config.home-manager.users.<user>.home.activationPackage.drvPath`
 
 ## Activate (matching machine only)
 
-Prefer [`nh`](https://github.com/nix-community/nh) when supported; run without `sudo`. Switch system before Home Manager, then apply mise dotfiles.
-
-- System: see **Hosts** table above
-- Home: `nh home switch . -c '<home-config>' -b backup`
+Prefer [`nh`](https://github.com/nix-community/nh) when supported and run it without `sudo`. Use the switch command in the **Hosts** table to activate the system and Home Manager together, then apply mise dotfiles.
 
 ### Apply mise dotfiles
 
-Switch Home Manager first so it releases old links. Inspect/back up conflicts before applying; avoid `--force` on unmanaged files. (`mise install` alone does not apply dotfiles.)
+Switch the system first so Home Manager releases old links. Inspect and back up conflicts before applying. Avoid `--force` on unmanaged files. (`mise install` alone does not apply dotfiles.)
 
 ```sh
 mise trust ./mise.toml
