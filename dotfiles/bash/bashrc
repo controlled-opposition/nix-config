@@ -1,5 +1,9 @@
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
+eval "$(starship init bash)"
 eval "$(direnv hook bash)"
 eval "$(mise activate bash)"
-eval "$(starship init bash)"
 eval "$(zoxide init bash)"
-export PATH="/Users/everick/.local/bin:$PATH"

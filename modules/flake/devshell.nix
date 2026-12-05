@@ -13,7 +13,7 @@
       devShells.default = pkgs.mkShell {
         packages = [
           pkgs.bun
-          pkgs.mise
+          config.packages.mise-bin
           pkgs.nixd
           config.treefmt.build.wrapper
         ];
