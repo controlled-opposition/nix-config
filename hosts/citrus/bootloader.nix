@@ -40,19 +40,7 @@ in
   chaotic.cachyos-eac.enable = true;
   specialisation.eac.configuration =
     { pkgs, ... }:
-    let
-      kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-      inherit (kernelPackages) kernel;
-      version = kernel.modDirVersion;
-      indexedModules = pkgs.runCommand "${kernel.name}-indexed-modules" { } ''
-        mkdir -p "$out/lib/modules"
-        cp -rs ${kernel}/lib/modules/${version} "$out/lib/modules/"
-        chmod u+w "$out/lib/modules/${version}"
-        ${lib.getExe' pkgs.kmod "depmod"} -b "$out" -a ${version}
-      '';
-    in
     {
-      boot.kernelPackages = lib.mkForce kernelPackages;
-      system.modulesTree = lib.mkForce [ indexedModules ];
+      boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
     };
 }
