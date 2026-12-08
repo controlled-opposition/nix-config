@@ -34,18 +34,11 @@
 
 ## Validate
 
-Run from the repository root (no separate test suite):
-
-1. `nix fmt` (treefmt-nix via [`flake.nix`](./flake.nix))
-2. `rg --files -0 -g '*.nix' | xargs -0 nil diagnostics --deny-warnings --`
-3. `nix flake check`
-4. Evaluate affected configs without activating:
-   - System: `nix eval .#<system-config>.config.system.build.toplevel.drvPath`
-   - Home: `nix eval .#<system-config>.config.home-manager.users.<user>.home.activationPackage.drvPath`
+Run `mise run validate` from the repository root. The task in [`mise.toml`](./mise.toml) formats and lints the repository, checks the flake, and evaluates every host's system and Home Manager configurations without activating them.
 
 ## Activate (matching machine only)
 
-Prefer [`nh`](https://github.com/nix-community/nh) when supported and run it without `sudo`. Use the switch command in the **Hosts** table to activate the system and Home Manager together, then apply mise dotfiles.
+Run `mise run switch` (or the switch command in the **Hosts** table; prefer [`nh`](https://github.com/nix-community/nh) without `sudo`) to activate the system and Home Manager together, then apply mise dotfiles.
 
 ### Apply mise dotfiles
 
@@ -64,7 +57,7 @@ To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packag
 ## Update dependencies
 
 1. `tack look` to preview pin updates.
-2. `mise run update` updates all Tack pins and `packages/` via `passthru.updateScript`. For selected pins, run `tack update <pins...>`.
+2. `mise run bump` updates all Tack pins and `packages/` via `passthru.updateScript`. For selected pins, run `tack update <pins...>`.
 3. Review [`.tack/pins.lock.json`](./.tack/pins.lock.json) and `packages/` diffs, then run **Validate**.
 
 If Tack is not installed or its version differs from the repository pin, use `nix run .#tack -- <command>`.

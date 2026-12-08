@@ -18,6 +18,25 @@ dotfiles.root = "./dotfiles"
 "~/.bashrc" = "dotfiles/bash/bashrc"
 "~/.bash_profile" = "dotfiles/bash/bash_profile"
 
-[tasks.update]
+[tasks.bump]
 description = "Update Tack pins and packages"
 run = ["tack update", "nix run .#update"]
+
+[tasks.switch]
+description = "Switch the configuration for the current host"
+run = """
+case "$(hostname -s)" in
+  citrus|rubus) nh os switch . -H "$(hostname -s)" ;;
+  malus) nh darwin switch . -H malus ;;
+  *) echo "Unknown host: $(hostname -s)" >&2; exit 1 ;;
+esac
+"""
+
+[tasks.validate]
+description = "Format, lint, check the flake, and evaluate all host configurations without activating"
+run = [
+  "nix --option warn-dirty false fmt",
+  "rg --files -0 -g '*.nix' | xargs -0 nil diagnostics --deny-warnings --",
+  "nix --option warn-dirty false flake check",
+  "nix --option warn-dirty false eval .#darwinConfigurations.malus.config.system.build.toplevel.drvPath",
+]
