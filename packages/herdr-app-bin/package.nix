@@ -1,7 +1,7 @@
 {
   lib,
   stdenvNoCC,
-  fetchurl,
+  release,
   autoPatchelfHook,
   libxcb,
   libxkbcommon,
@@ -10,20 +10,9 @@
   vulkan-loader,
   copyDesktopItems,
   makeDesktopItem,
-  callPackage,
 }:
 let
-  version = "0.1.21";
-  sources = {
-    x86_64-linux = fetchurl {
-      url = "https://releases.herdr.dev/app/${version}/herdr-app-linux-x86_64.tar.gz";
-      hash = "sha256-vNUFWyMJJozdnn+ktt36Pjq8XG/7Ez3L5hzqRKSlHTU=";
-    };
-    aarch64-darwin = fetchurl {
-      url = "https://releases.herdr.dev/app/${version}/herdr-app-macos-aarch64.tar.gz";
-      hash = "sha256-BZIRwVA2xcca5cjda39ijHh9YM/R0YkxT1DIjWojRdw=";
-    };
-  };
+  inherit (release) version sources;
   system = stdenvNoCC.hostPlatform.system;
 in
 stdenvNoCC.mkDerivation {
@@ -32,6 +21,7 @@ stdenvNoCC.mkDerivation {
 
   src = sources.${system} or (throw "herdr-app-bin: unsupported system ${system}");
   sourceRoot = ".";
+  unpackCmd = ''tar -xf "$curSrc"'';
   dontStrip = true;
 
   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
@@ -79,12 +69,6 @@ stdenvNoCC.mkDerivation {
       categories = [ "Development" ];
       startupWMClass = "herdr-app";
     })
-  ];
-
-  passthru.updateScript = [
-    (lib.getExe (callPackage ../../scripts/updater/update-package.nix { }))
-    "herdr-app"
-    "packages/herdr-app-bin/default.nix"
   ];
 
   meta = {

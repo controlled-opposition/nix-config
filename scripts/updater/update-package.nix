@@ -1,16 +1,17 @@
 {
   writeShellApplication,
-  coreutils,
   curl,
-  jq,
+  nushell,
+  tack,
+  lib,
 }:
 writeShellApplication {
-  name = "update-package";
+  name = "update-packages";
   runtimeInputs = [
-    coreutils
     curl
-    jq
+    tack
   ];
-  excludeShellChecks = [ "SC2016" ];
-  text = builtins.readFile ./update.sh;
+  text = ''
+    exec ${lib.getExe nushell} --no-config-file ${./update.nu} "$@"
+  '';
 }

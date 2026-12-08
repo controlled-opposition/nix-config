@@ -1,21 +1,13 @@
 {
   lib,
   stdenvNoCC,
-  fetchurl,
+  release,
   libarchive,
-  callPackage,
 }:
-let
-  version = "0.9.0";
-in
 stdenvNoCC.mkDerivation {
   pname = "omniwm-bin";
-  inherit version;
-
-  src = fetchurl {
-    url = "https://github.com/OmniNull/OmniWM/releases/download/v${version}/OmniWM-v${version}.zip";
-    hash = "sha256-yASw8mAXBvRs58Ue3xcy1Kjh4R0INDnNnsOZqyqCkVc=";
-  };
+  inherit (release) version;
+  src = release.sources.aarch64-darwin;
 
   sourceRoot = "OmniWM.app";
 
@@ -37,13 +29,6 @@ stdenvNoCC.mkDerivation {
     ln -s $out/Applications/OmniWM.app/Contents/MacOS/omniwmctl $out/bin/omniwmctl
     runHook postInstall
   '';
-
-  passthru.updateScript = [
-    (lib.getExe (callPackage ../../scripts/updater/update-package.nix { }))
-    "github"
-    "packages/omniwm-bin/default.nix"
-    "OmniNull/OmniWM"
-  ];
 
   meta = {
     description = "Tiling window manager for macOS with Niri-style scrolling and Dwindle layouts";

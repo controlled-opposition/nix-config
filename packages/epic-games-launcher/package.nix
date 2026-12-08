@@ -1,8 +1,8 @@
 {
   lib,
   appimageTools,
-  callPackage,
-  fetchurl,
+  release,
+  eglUmu,
   bash,
   coreutils,
   gnugrep,
@@ -13,18 +13,9 @@
 }:
 let
   pname = "epic-games-launcher";
-  version = "0.131.0+g4f9ec1e";
-  src = fetchurl {
-    url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${
-      lib.replaceStrings [ "+" ] [ "%2B" ] version
-    }/Linux/EpicGamesLauncher-x86_64.AppImage";
-    hash = "sha256-+5pDoUDrcXd1MKoAfrYYCLF8iLGzSFmlhq8L4T80YWY=";
-  };
+  inherit (release) version;
+  src = release.sources.x86_64-linux;
   contents = appimageTools.extract { inherit pname version src; };
-  eglUmu = fetchurl {
-    url = "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu";
-    hash = "sha256-IZC9U1dOpkDj+P/EYbiU3N9pYYvI89lN0yOoRVZm61U=";
-  };
   eglUmuPath = lib.makeBinPath [
     coreutils
     gnugrep
@@ -62,12 +53,6 @@ appimageTools.wrapType2 {
       --replace-fail 'Exec=EpicGamesLauncher' 'Exec=epic-games-launcher'
     cp -r ${contents}/usr/share/icons "$out/share/"
   '';
-
-  passthru.updateScript = [
-    (lib.getExe (callPackage ../../scripts/updater/update-package.nix { }))
-    "epic"
-    "packages/epic-games-launcher/default.nix"
-  ];
 
   meta = {
     description = "Epic Games Launcher for Linux";

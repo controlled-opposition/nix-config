@@ -18,7 +18,7 @@
 | [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver; `flake.nix` exposes the outputs without managing dependencies |
 | `modules/flake/` | flake-parts modules imported from `flake.nix` (`perSystem` for per-system outputs, `flake` for configurations) |
 | `modules/system/`, `modules/nixos/`, `modules/home/` | Shared system, NixOS-only, and Home Manager modules (import explicitly) |
-| `packages/` | Release-pinned packages; each must define `passthru.updateScript` |
+| `packages/<name>/package.nix` | Derivations for release artifacts pinned in Tack’s `packages` group |
 | [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/) | zsh/Emacs startup files and Pi's `mcp.json` |
 
 - Keep Emacs packages/runtime state and Pi credentials/sessions/downloaded packages machine-local.
@@ -57,8 +57,8 @@ To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packag
 ## Update dependencies
 
 1. `tack look` to preview pin updates.
-2. `mise run bump` updates all Tack pins and `packages/` via `passthru.updateScript`. For selected pins, run `tack update <pins...>`.
-3. Review [`.tack/pins.lock.json`](./.tack/pins.lock.json) and `packages/` diffs, then run **Validate**.
+2. `mise run bump` updates all Tack pins. Use `nix run .#update` for package pins only; it also resolves Epic’s download redirect before Tack locks the versioned URL. For other selected pins, run `tack update <pins...>`, updating both platform pins together for multi-platform packages.
+3. Review [`.tack/pins.toml`](./.tack/pins.toml) and [`.tack/pins.lock.json`](./.tack/pins.lock.json) diffs, then run **Validate**.
 
 If Tack is not installed or its version differs from the repository pin, use `nix run .#tack -- <command>`.
 

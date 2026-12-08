@@ -1,24 +1,12 @@
 {
   lib,
   stdenvNoCC,
-  fetchurl,
+  release,
   autoPatchelfHook,
   makeBinaryWrapper,
-  callPackage,
 }:
 let
-  version = "2.1.340";
-  baseUrl = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases";
-  sources = {
-    x86_64-linux = fetchurl {
-      url = "${baseUrl}/${version}/linux-x64/claude";
-      hash = "sha256-y7VGbFgPDQ2/9nFXHrohWGdzbUOvjnuJREb9Q5OqxbQ=";
-    };
-    aarch64-darwin = fetchurl {
-      url = "${baseUrl}/${version}/darwin-arm64/claude";
-      hash = "sha256-IKzDVR4y7+usoKO6upkCoyFVRf4LUPppLeWTs/sxuR8=";
-    };
-  };
+  inherit (release) version sources;
   system = stdenvNoCC.hostPlatform.system;
 in
 stdenvNoCC.mkDerivation {
@@ -43,12 +31,6 @@ stdenvNoCC.mkDerivation {
       --set DISABLE_INSTALLATION_CHECKS 1
     runHook postInstall
   '';
-
-  passthru.updateScript = [
-    (lib.getExe (callPackage ../../scripts/updater/update-package.nix { }))
-    "claude"
-    "packages/claude-code-bin/default.nix"
-  ];
 
   meta = {
     description = "Claude Code prebuilt binary";

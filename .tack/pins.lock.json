@@ -2,21 +2,34 @@
   "$declared": {
     "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "chaotic": "https://flakehub.com/f/chaotic-cx/nyx/*.tar.gz",
+    "claude-code-linux": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/linux-x64/claude",
+    "claude-code-macos": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/darwin-arm64/claude",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
+    "egl-umu": "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu",
+    "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage",
     "flake-parts": "https://flakehub.com/f/hercules-ci/flake-parts/*.tar.gz",
     "flyline": "github:HalFrgrd/flyline",
     "froststrap": "git+https://github.com/Froststrap/Froststrap",
     "helium-flake": "github:amaanq/helium-flake",
+    "herdr-app-linux": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
+    "herdr-app-macos": "https://releases.herdr.dev/app/{version}/herdr-app-macos-aarch64.tar.gz",
+    "herdr-linux": "https://github.com/herdrdev/herdr/releases/download/{tag}/herdr-linux-x86_64",
+    "herdr-macos": "https://github.com/herdrdev/herdr/releases/download/{tag}/herdr-macos-aarch64",
     "home-manager": "https://flakehub.com/f/nix-community/home-manager/0.1.tar.gz",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
     "laminix": "github:jackboykin/laminix",
+    "mise-linux": "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-linux-x64-musl.tar.gz",
+    "mise-macos": "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-macos-arm64.tar.gz",
     "nix-darwin": "https://flakehub.com/f/nix-darwin/nix-darwin/0.1.tar.gz",
     "nix-flatpak": "https://flakehub.com/f/gmodena/nix-flatpak/*.tar.gz",
     "nix-homebrew": "github:zhaofengli/nix-homebrew",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixos-wsl": "github:nix-community/NixOS-WSL",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
+    "omniwm-macos": "https://github.com/OmniNull/OmniWM/releases/download/{tag}/OmniWM-v{version}.zip",
+    "pi-linux": "https://github.com/earendil-works/pi/releases/download/{tag}/pi-linux-x64.tar.gz",
+    "pi-macos": "https://github.com/earendil-works/pi/releases/download/{tag}/pi-darwin-arm64.tar.gz",
     "quadra": "github:quadrahq/quadra",
     "tack": "github:manic-systems/tack/v2.0.0",
     "treefmt-nix": "https://flakehub.com/f/numtide/treefmt-nix/*.tar.gz"
@@ -35,11 +48,39 @@
     "narHash": "sha256-E7/yQ80RQ7OQqxmmFOns/G9Qryre0Ib2IKfApyowv9k=",
     "lastModified": 1796760934
   },
+  "claude-code-linux": {
+    "type": "fixed",
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.340/linux-x64/claude",
+    "sha256": "sha256-y7VGbFgPDQ2/9nFXHrohWGdzbUOvjnuJREb9Q5OqxbQ=",
+    "unpack": "file",
+    "tag": "2.1.340",
+    "version": "2.1.340"
+  },
+  "claude-code-macos": {
+    "type": "fixed",
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.340/darwin-arm64/claude",
+    "sha256": "sha256-IKzDVR4y7+usoKO6upkCoyFVRf4LUPppLeWTs/sxuR8=",
+    "unpack": "file",
+    "tag": "2.1.340",
+    "version": "2.1.340"
+  },
   "determinate": {
     "type": "tarball",
     "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/determinate/3.24.5/01a242ec-eaa5-7693-a078-2a3e09434a17/source.tar.gz?rev=74beb03c2e07da1c2d34380d19b9c4fcf9e1d655&revCount=460",
     "narHash": "sha256-9fDojxDYOxz3cHePIJUJZyshsix1+K8nl1OSpHkJjQk=",
     "lastModified": 1796419154
+  },
+  "egl-umu": {
+    "type": "fixed",
+    "url": "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu",
+    "sha256": "sha256-IZC9U1dOpkDj+P/EYbiU3N9pYYvI89lN0yOoRVZm61U=",
+    "unpack": "file"
+  },
+  "epic-games-launcher": {
+    "type": "fixed",
+    "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage",
+    "sha256": "sha256-+5pDoUDrcXd1MKoAfrYYCLF8iLGzSFmlhq8L4T80YWY=",
+    "unpack": "file"
   },
   "flake-parts": {
     "type": "tarball",
@@ -73,6 +114,38 @@
     "narHash": "sha256-N7XkU95H/JrHk9S2lSTLhXFYAfSGQJrTyXiuZWdvm8M=",
     "lastModified": 1796659217,
     "public": true
+  },
+  "herdr-app-linux": {
+    "type": "fixed",
+    "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-linux-x86_64.tar.gz",
+    "sha256": "sha256-vNUFWyMJJozdnn+ktt36Pjq8XG/7Ez3L5hzqRKSlHTU=",
+    "unpack": "file",
+    "tag": "https://releases.herdr.dev/app/0.1.21/herdr-app-linux-x86_64.tar.gz",
+    "version": "0.1.21"
+  },
+  "herdr-app-macos": {
+    "type": "fixed",
+    "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-macos-aarch64.tar.gz",
+    "sha256": "sha256-BZIRwVA2xcca5cjda39ijHh9YM/R0YkxT1DIjWojRdw=",
+    "unpack": "file",
+    "tag": "https://releases.herdr.dev/app/0.1.21/herdr-app-macos-aarch64.tar.gz",
+    "version": "0.1.21"
+  },
+  "herdr-linux": {
+    "type": "fixed",
+    "url": "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64",
+    "sha256": "sha256-FNnovItKngEY13wyJm921GHwm0A0LrI3UpYL2J9Zkp0=",
+    "unpack": "file",
+    "tag": "v0.9.5",
+    "version": "0.9.5"
+  },
+  "herdr-macos": {
+    "type": "fixed",
+    "url": "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64",
+    "sha256": "sha256-+3fCIyoFqANUITgsiUOS9BdOTjihjkivPdApAVfDp+I=",
+    "unpack": "file",
+    "tag": "v0.9.5",
+    "version": "0.9.5"
   },
   "home-manager": {
     "type": "tarball",
@@ -113,6 +186,22 @@
     "rev": "3f670013bb2c112691a3d4ad920071c41527eff2",
     "narHash": "sha256-98/bW15sZWR7oF4swHdjezSVoaH6MRMfv0iLYDdEtCg=",
     "lastModified": 1796331463
+  },
+  "mise-linux": {
+    "type": "fixed",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.5/mise-v2026.12.5-linux-x64-musl.tar.gz",
+    "sha256": "sha256-GhQTuAnMdWGEBT+OWJs9kqy8rgTkR5Rvwhe2TV1G6h8=",
+    "unpack": "file",
+    "tag": "v2026.12.5",
+    "version": "2026.12.5"
+  },
+  "mise-macos": {
+    "type": "fixed",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.5/mise-v2026.12.5-macos-arm64.tar.gz",
+    "sha256": "sha256-nO9E/p6llBpjdOGJzs/IBcABfd+HH+oTi7Dm9ljjl4o=",
+    "unpack": "file",
+    "tag": "v2026.12.5",
+    "version": "2026.12.5"
   },
   "nix-darwin": {
     "type": "tarball",
@@ -173,6 +262,30 @@
       ],
       "diff": "bddef88a7875fa5e908fb1911d51e6a5523a6ec9be598c03f507455cf60261cf"
     }
+  },
+  "omniwm-macos": {
+    "type": "fixed",
+    "url": "https://github.com/OmniNull/OmniWM/releases/download/v0.9.0/OmniWM-v0.9.0.zip",
+    "sha256": "sha256-yASw8mAXBvRs58Ue3xcy1Kjh4R0INDnNnsOZqyqCkVc=",
+    "unpack": "file",
+    "tag": "v0.9.0",
+    "version": "0.9.0"
+  },
+  "pi-linux": {
+    "type": "fixed",
+    "url": "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-linux-x64.tar.gz",
+    "sha256": "sha256-rLlD4z5x/m9Nt4b4aXJNP0P6INzKxda2t+DXRhgxovA=",
+    "unpack": "file",
+    "tag": "v1.8.0",
+    "version": "1.8.0"
+  },
+  "pi-macos": {
+    "type": "fixed",
+    "url": "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-darwin-arm64.tar.gz",
+    "sha256": "sha256-1eNPR+6lbsCq1u8aO+u3JW3DM5LK5bZC9Ro1qEQ2BMQ=",
+    "unpack": "file",
+    "tag": "v1.8.0",
+    "version": "1.8.0"
   },
   "quadra": {
     "type": "github",

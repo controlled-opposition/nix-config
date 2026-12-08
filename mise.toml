@@ -19,8 +19,8 @@ dotfiles.root = "./dotfiles"
 "~/.bash_profile" = "dotfiles/bash/bash_profile"
 
 [tasks.bump]
-description = "Update Tack pins and packages"
-run = ["tack update", "nix run .#update"]
+description = "Update Tack pins, including package releases"
+run = ["tack update --exclude packages", "nix run .#update"]
 
 [tasks.switch]
 description = "Switch the configuration for the current host"
