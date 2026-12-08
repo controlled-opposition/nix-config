@@ -13,12 +13,12 @@
 }:
 let
   pname = "epic-games-launcher";
-  version = "0.130.0+ge0f031e";
+  version = "0.131.0+g4f9ec1e";
   src = fetchurl {
     url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${
       lib.replaceStrings [ "+" ] [ "%2B" ] version
     }/Linux/EpicGamesLauncher-x86_64.AppImage";
-    hash = "sha256-90JImWtCgARa4uLMTEXJhZRioAm7LFW39KMuJ3DqYT4=";
+    hash = "sha256-+5pDoUDrcXd1MKoAfrYYCLF8iLGzSFmlhq8L4T80YWY=";
   };
   contents = appimageTools.extract { inherit pname version src; };
   eglUmu = fetchurl {
