@@ -57,7 +57,7 @@ To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packag
 ## Update dependencies
 
 1. `tack look` to preview pin updates.
-2. `mise run bump` updates all Tack pins. Use `nix run .#update` for package pins only; it also resolves Epic’s download redirect before Tack locks the versioned URL. For other selected pins, run `tack update <pins...>`, updating both platform pins together for multi-platform packages.
+2. `mise run bump` updates all Tack pins. Use `nix run .#update` for package pins only; it also runs the [Epic Games Launcher update hook](./packages/epic-games-launcher/package.nix) to resolve the download redirect before Tack locks the versioned URL. For other selected pins, run `tack update <pins...>`, updating both platform pins together for multi-platform packages.
 3. Review [`.tack/pins.toml`](./.tack/pins.toml) and [`.tack/pins.lock.json`](./.tack/pins.lock.json) diffs, then run **Validate**.
 
 If Tack is not installed or its version differs from the repository pin, use `nix run .#tack -- <command>`.

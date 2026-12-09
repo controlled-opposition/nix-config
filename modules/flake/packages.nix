@@ -4,6 +4,7 @@
     { pkgs, system, ... }:
     let
       inherit (pkgs) lib;
+      tack = inputs.tack.packages.${system}.tack;
       release =
         pins:
         let
@@ -36,6 +37,7 @@
             sources.x86_64-linux = inputs.epic-games-launcher;
           };
           eglUmu = inputs.egl-umu;
+          inherit tack;
         };
         herdr-app-bin = pkgs.callPackage ../../packages/herdr-app-bin/package.nix {
           release = release {
@@ -74,8 +76,13 @@
 
       packages = lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) allPackages;
 
-      apps.update.program = pkgs.callPackage ../../scripts/updater/update-package.nix {
-        tack = inputs.tack.packages.${system}.tack;
+      apps.update.program = pkgs.writeShellApplication {
+        name = "update-packages";
+        runtimeInputs = [ tack ];
+        text = ''
+          tack update packages --exclude epic-games-launcher
+          exec ${allPackages.epic-games-launcher.updateScript}
+        '';
       };
     };
 }

@@ -82,69 +82,56 @@ exclude_follow = ["nixpkgs"]
 [inputs.treefmt-nix]
 url = "fh:numtide/treefmt-nix/*"
 
-[inputs.claude-code-linux]
-group = "packages"
+[inputs.packages.claude-code-linux]
 url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/linux-x64/claude"
 tag = "{version}"
 tags_from = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/latest"
 
-[inputs.claude-code-macos]
-group = "packages"
+[inputs.packages.claude-code-macos]
 url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/darwin-arm64/claude"
 tag = "{version}"
 tags_from = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/latest"
 
-[inputs.egl-umu]
-group = "packages"
+[inputs.packages.egl-umu]
 url = "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu"
 
-[inputs.epic-games-launcher]
-group = "packages"
+[inputs.packages.epic-games-launcher]
 url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage"
 
-[inputs.herdr-app-linux]
-group = "packages"
+[inputs.packages.herdr-app-linux]
 url = "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
 tag = "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
 tags_from = "https://releases.herdr.dev/app/latest.json"
 
-[inputs.herdr-app-macos]
-group = "packages"
+[inputs.packages.herdr-app-macos]
 url = "https://releases.herdr.dev/app/{version}/herdr-app-macos-aarch64.tar.gz"
 tag = "https://releases.herdr.dev/app/{version}/herdr-app-macos-aarch64.tar.gz"
 tags_from = "https://releases.herdr.dev/app/latest.json"
 
-[inputs.herdr-linux]
-group = "packages"
+[inputs.packages.herdr-linux]
 url = "https://github.com/herdrdev/herdr/releases/download/{tag}/herdr-linux-x86_64"
 tag = "v{version}"
 
-[inputs.herdr-macos]
-group = "packages"
+[inputs.packages.herdr-macos]
 url = "https://github.com/herdrdev/herdr/releases/download/{tag}/herdr-macos-aarch64"
 tag = "v{version}"
 
-[inputs.mise-linux]
-group = "packages"
+[inputs.packages.mise-linux]
 url = "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-linux-x64-musl.tar.gz"
 tag = "v{version}"
 
-[inputs.mise-macos]
-group = "packages"
+[inputs.packages.mise-macos]
 url = "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-macos-arm64.tar.gz"
 tag = "v{version}"
 
-[inputs.omniwm-macos]
-group = "packages"
+[inputs.packages.omniwm-macos]
 url = "https://github.com/OmniNull/OmniWM/releases/download/{tag}/OmniWM-v{version}.zip"
 tag = "v{version}"
 
-[inputs.pi-linux]
-group = "packages"
+[inputs.packages.pi-linux]
 url = "https://github.com/earendil-works/pi/releases/download/{tag}/pi-linux-x64.tar.gz"
 tag = "v{version}"
 
-[inputs.pi-macos]
-group = "packages"
+[inputs.packages.pi-macos]
 url = "https://github.com/earendil-works/pi/releases/download/{tag}/pi-darwin-arm64.tar.gz"
 tag = "v{version}"
