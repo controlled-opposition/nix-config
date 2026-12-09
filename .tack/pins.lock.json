@@ -6,7 +6,7 @@
     "claude-code-macos": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/darwin-arm64/claude",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
     "egl-umu": "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu",
-    "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage",
+    "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.132.0%2Bg6db2b82/Linux/EpicGamesLauncher-x86_64.AppImage",
     "flake-parts": "https://flakehub.com/f/hercules-ci/flake-parts/*.tar.gz",
     "flyline": "github:HalFrgrd/flyline",
     "froststrap": "git+https://github.com/Froststrap/Froststrap",
@@ -50,19 +50,19 @@
   },
   "claude-code-linux": {
     "type": "fixed",
-    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.340/linux-x64/claude",
-    "sha256": "sha256-y7VGbFgPDQ2/9nFXHrohWGdzbUOvjnuJREb9Q5OqxbQ=",
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.341/linux-x64/claude",
+    "sha256": "sha256-ftV1k3QkdE4kTxZWDXFDjB9Od/PRSHsk0VPSdQ60uqo=",
     "unpack": "file",
-    "tag": "2.1.340",
-    "version": "2.1.340"
+    "tag": "2.1.341",
+    "version": "2.1.341"
   },
   "claude-code-macos": {
     "type": "fixed",
-    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.340/darwin-arm64/claude",
-    "sha256": "sha256-IKzDVR4y7+usoKO6upkCoyFVRf4LUPppLeWTs/sxuR8=",
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.341/darwin-arm64/claude",
+    "sha256": "sha256-2HZKpxTvZKWxHfxWAVWGock/nQE0RMchqG2byLH7680=",
     "unpack": "file",
-    "tag": "2.1.340",
-    "version": "2.1.340"
+    "tag": "2.1.341",
+    "version": "2.1.341"
   },
   "determinate": {
     "type": "tarball",
@@ -78,8 +78,8 @@
   },
   "epic-games-launcher": {
     "type": "fixed",
-    "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage",
-    "sha256": "sha256-+5pDoUDrcXd1MKoAfrYYCLF8iLGzSFmlhq8L4T80YWY=",
+    "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.132.0%2Bg6db2b82/Linux/EpicGamesLauncher-x86_64.AppImage",
+    "sha256": "sha256-otpwwaCJb3ShFzD2RjMVX2TATZDNzs7aLz9y3Ls5ddE=",
     "unpack": "file"
   },
   "flake-parts": {
@@ -101,18 +101,18 @@
     "type": "git",
     "url": "https://github.com/Froststrap/Froststrap",
     "ref": "HEAD",
-    "rev": "37307b4549989f509b305aa3d6c19f606fd7c186",
-    "narHash": "sha256-bbDD7GZWf18jbaBBs+YYmnbE8XhEqtpGCefF0Kcsouo=",
-    "lastModified": 1796745487,
+    "rev": "74c8da0bdfd5fab8c149215b4f51b0521134e4de",
+    "narHash": "sha256-9mkRHd7gscMFw/yn4NA+vVNOHGdOE7qs1LZt4A000Ec=",
+    "lastModified": 1796802608,
     "submodules": true
   },
   "helium-flake": {
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "c4f105d22c60281f85e7216cebaa02a5e87dd6d7",
-    "narHash": "sha256-N7XkU95H/JrHk9S2lSTLhXFYAfSGQJrTyXiuZWdvm8M=",
-    "lastModified": 1796659217,
+    "rev": "1cab9b68441242e32a29826f747f5e79c9b6bdf8",
+    "narHash": "sha256-fonU3Wf/C0FskaMFWG8Q8gPTANEzv6ULoIVxlEQkLKg=",
+    "lastModified": 1796830873,
     "public": true
   },
   "herdr-app-linux": {
@@ -149,20 +149,20 @@
   },
   "home-manager": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7686+rev-8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e/01a2544c-8d53-76a3-b288-3b3f93eb2e45/source.tar.gz?rev=8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e&revCount=7686",
-    "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
-    "lastModified": 1796710634
+    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7688+rev-24e60be4c1e46ad242ef55631be1eabcb5f4065e/01a25913-56fb-7b63-b0fe-1bba42f25464/source.tar.gz?rev=24e60be4c1e46ad242ef55631be1eabcb5f4065e&revCount=7688",
+    "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+    "lastModified": 1796790770
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "bcef0949edf5df0e5f8310493bd39622bd8af471",
-    "narHash": "sha256-bx2CkonOF0jTByla6bHVMBrUVVawh53je5hVF8RXR4M=",
-    "lastModified": 1796777022,
+    "rev": "1f7eebbe38f17cf278f3e7c0fb8521e9f5030b84",
+    "narHash": "sha256-HyWHXmQtLYaLfxM+QByhoqDjTrDG/Q5sXfSyfg6qpVc=",
+    "lastModified": 1796849687,
     "archive": {
-      "hash": "sha256-cU/SfWV4hOnr3PU5iCH7xe8pGF9IAuxBkx6UVkwyUcg=",
-      "outHash": "sha256-yuqYgyJP1C5kC1nOrFK7rvtfr1vHZVZ8wDBNzZDCKm8="
+      "hash": "sha256-ceTS0Se39xCVjCOw7TQnsgIcmtOphAHXFg5ThP8hJNA=",
+      "outHash": "sha256-Z5N3/h7wHtw1HMYaXbt7a3sjbGBfJclcYymSREeUEdM="
     },
     "public": true
   },
@@ -170,12 +170,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "49451496e64b1e56a22513d1540a1f52b8ab9c87",
-    "narHash": "sha256-dG3f+lNrKIGtN/1KjeS0y0gZSa+YV7cVA34rqprLgnk=",
-    "lastModified": 1796768461,
+    "rev": "f27465e2cc211dad1f067db897f8b815efc5e5a9",
+    "narHash": "sha256-UkdWUKHusmONm1aDsuEqZnw0bAZq9YthVQSfpgL87es=",
+    "lastModified": 1796851530,
     "archive": {
-      "hash": "sha256-BPBeXZ2jZPIHMxsR+hLLFNfu9sa2XCgKx1EpgbyM+kE=",
-      "outHash": "sha256-kvYIZ2eKEx0eSamg8sliKVYBGESAjs5kTcY+uSWnsM8="
+      "hash": "sha256-fcr2xuY6EcwVJx7z1M7QOTpyorL7lGp5bra9K9W61zI=",
+      "outHash": "sha256-eE3dmY02wK2AVXUlecR2en9gZX9byQBCSAs5CiiSbqU="
     },
     "public": true
   },
@@ -189,25 +189,25 @@
   },
   "mise-linux": {
     "type": "fixed",
-    "url": "https://github.com/jdx/mise/releases/download/v2026.12.5/mise-v2026.12.5-linux-x64-musl.tar.gz",
-    "sha256": "sha256-GhQTuAnMdWGEBT+OWJs9kqy8rgTkR5Rvwhe2TV1G6h8=",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.6/mise-v2026.12.6-linux-x64-musl.tar.gz",
+    "sha256": "sha256-Y/EbOXNBFh2jV4kN90Rgbq5HNPit+pJT/+/GwQZZBCQ=",
     "unpack": "file",
-    "tag": "v2026.12.5",
-    "version": "2026.12.5"
+    "tag": "v2026.12.6",
+    "version": "2026.12.6"
   },
   "mise-macos": {
     "type": "fixed",
-    "url": "https://github.com/jdx/mise/releases/download/v2026.12.5/mise-v2026.12.5-macos-arm64.tar.gz",
-    "sha256": "sha256-nO9E/p6llBpjdOGJzs/IBcABfd+HH+oTi7Dm9ljjl4o=",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.6/mise-v2026.12.6-macos-arm64.tar.gz",
+    "sha256": "sha256-bSJ7sQWhawHUpgs8kcKp5leHZX2++zDFVptmVI0GTlE=",
     "unpack": "file",
-    "tag": "v2026.12.5",
-    "version": "2026.12.5"
+    "tag": "v2026.12.6",
+    "version": "2026.12.6"
   },
   "nix-darwin": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-darwin/nix-darwin/0.1.2497+rev-47d60cdb05938286ffaa99a5a8bdb88fff23b983/01a24d3d-0f70-7481-bf4c-e1147bd88e76/source.tar.gz?rev=47d60cdb05938286ffaa99a5a8bdb88fff23b983&revCount=2497",
-    "narHash": "sha256-IZQXVfDEH3uBVS77qbAltNd0Fjx832dkcCbbWFV4M3w=",
-    "lastModified": 1796592178
+    "url": "https://api.flakehub.com/f/pinned/nix-darwin/nix-darwin/0.1.2501+rev-e87288a41938a084dc87b761627fcff734fe8eb1/01a25ac9-ffd8-7090-ac6c-b6bc451e8f9c/source.tar.gz?rev=e87288a41938a084dc87b761627fcff734fe8eb1&revCount=2501",
+    "narHash": "sha256-UDbZeGnNNjHPmTHEBTT4+g99kAHvrhlDXXa0uiOWQ3w=",
+    "lastModified": 1796819518
   },
   "nix-flatpak": {
     "type": "tarball",
@@ -243,25 +243,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
-    "lastModified": 1796087880,
-    "patched": {
-      "path": "/nix/store/sngfk6drh5fl23igdxipca7zafqnlvb0-source",
-      "narHash": "sha256-j+y5kRacaoBTkiH/MsNYyfgqjvTpQgA+OommGg1XKIQ=",
-      "lastModified": 1796087880,
-      "patches": [
-        {
-          "source": "https://github.com/NixOS/nixpkgs/pull/596428",
-          "url": "https://github.com/NixOS/nixpkgs/pull/596428",
-          "file": "patches/nixpkgs/pr-596428.patch",
-          "sha256": "3e79eb1570ee2d43800aba8d3f018b7f9c4e01e3a4c4d1b9899cdb7ff0498e8b",
-          "head": "6199c76f81d2ab0d375f9202e4fbbb65eac20d17"
-        }
-      ],
-      "diff": "bddef88a7875fa5e908fb1911d51e6a5523a6ec9be598c03f507455cf60261cf"
-    }
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.zst?lastModified=1796541329&rev=f13cc2263db2091fb4650f8029eb334455cbde33",
+    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+    "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
+    "lastModified": 1796541329
   },
   "omniwm-macos": {
     "type": "fixed",
@@ -273,27 +258,27 @@
   },
   "pi-linux": {
     "type": "fixed",
-    "url": "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-linux-x64.tar.gz",
-    "sha256": "sha256-rLlD4z5x/m9Nt4b4aXJNP0P6INzKxda2t+DXRhgxovA=",
+    "url": "https://github.com/earendil-works/pi/releases/download/v1.9.0/pi-linux-x64.tar.gz",
+    "sha256": "sha256-/QImvwwdEd4z15FdYfq8BvBsBUnppfLU2TZjagKT6EI=",
     "unpack": "file",
-    "tag": "v1.8.0",
-    "version": "1.8.0"
+    "tag": "v1.9.0",
+    "version": "1.9.0"
   },
   "pi-macos": {
     "type": "fixed",
-    "url": "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-darwin-arm64.tar.gz",
-    "sha256": "sha256-1eNPR+6lbsCq1u8aO+u3JW3DM5LK5bZC9Ro1qEQ2BMQ=",
+    "url": "https://github.com/earendil-works/pi/releases/download/v1.9.0/pi-darwin-arm64.tar.gz",
+    "sha256": "sha256-RPfhLFarLkRAFN/BrFNWvgdPA11YHaKzCFFCFqotOLk=",
     "unpack": "file",
-    "tag": "v1.8.0",
-    "version": "1.8.0"
+    "tag": "v1.9.0",
+    "version": "1.9.0"
   },
   "quadra": {
     "type": "github",
     "owner": "quadrahq",
     "repo": "quadra",
-    "rev": "2768c2bc7e142b6cacb519ca2c229448c30c2ecf",
+    "rev": "92d933f67a9516cb9e92fdde556182bed84bca00",
     "narHash": "sha256-gK6n0m9GYQQYycW46yOcMo0F/c+uuRRMM8434/ohY1o=",
-    "lastModified": 1796651927,
+    "lastModified": 1796819606,
     "public": true
   },
   "tack": {

@@ -13,7 +13,6 @@ unpack = "file"
 
 [inputs.nixpkgs]
 url = "channel:nixos-unstable"
-patches = ["https://github.com/NixOS/nixpkgs/pull/596428"]
 
 [inputs.bootvine]
 url = "cb:wvhulle/bootvine"
@@ -96,7 +95,7 @@ tags_from = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-
 url = "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu"
 
 [inputs.packages.epic-games-launcher]
-url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.AppImage"
+url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.132.0%2Bg6db2b82/Linux/EpicGamesLauncher-x86_64.AppImage"
 
 [inputs.packages.herdr-app-linux]
 url = "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
