@@ -53,6 +53,9 @@ type = "fetch"
 url = "gh:homebrew/homebrew-core"
 type = "fetch"
 
+[inputs.import-tree]
+url = "gh:vic/import-tree"
+
 [inputs.laminix]
 url = "gh:jackboykin/laminix"
 
