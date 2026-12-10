@@ -14,7 +14,9 @@
         packages = [
           pkgs.bun
           config.packages.mise-bin
+          pkgs.nil
           pkgs.nixd
+          pkgs.nixf-diagnose
           config.treefmt.build.wrapper
         ];
       };

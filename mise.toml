@@ -36,7 +36,6 @@ esac
 description = "Format, lint, check the flake, and evaluate all host configurations without activating"
 run = [
   "nix --option warn-dirty false fmt",
-  "rg --files -0 -g '*.nix' | xargs -0 nil diagnostics --deny-warnings --",
   "nix --option warn-dirty false flake check",
   "nix --option warn-dirty false eval .#darwinConfigurations.malus.config.system.build.toplevel.drvPath",
 ]

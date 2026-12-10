@@ -135,7 +135,7 @@ appimageTools.wrapType2 {
     cp -r ${contents}/usr/share/icons "$out/share/"
   '';
 
-  passthru.updateScript = toString updater;
+  passthru.updateScript = updater;
 
   meta = {
     description = "Epic Games Launcher for Linux";
