@@ -13,11 +13,11 @@
 
 | Path | Purpose |
 | --- | --- |
-| `hosts/<name>/` | Machine settings (named after exported config key); assemble features and users in `default.nix`, not `flake.nix` |
-| `home/<user>/` | User settings (named after `home-manager.users` key) |
-| [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver; `flake.nix` exposes the outputs without managing dependencies |
-| `modules/flake/` | flake-parts modules imported from `flake.nix` (`perSystem` for per-system outputs, `flake` for configurations) |
-| `modules/system/`, `modules/nixos/`, `modules/home/` | Shared system, NixOS-only, and Home Manager modules (import explicitly) |
+| [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver; `flake.nix` exposes the outputs via `flake-parts` and `import-tree` |
+| `modules/flake/` | Flake infrastructure (`perSystem` outputs, systems, nixpkgs, checks, formatter, devShell, packages) |
+| `modules/features/` | Cross-cutting dendritic feature modules publishing `flake.modules.{generic,nixos,darwin,homeManager}.*` |
+| `modules/users/` | User definitions (OS user + Home Manager module and wiring) |
+| `modules/hosts/` | Host assembly (`flake.{nixos,darwin}Configurations.*` and host-specific hardware/settings; `_`-prefixed files are ignored by `import-tree`) |
 | `packages/<name>/package.nix` | Derivations for release artifacts pinned in Tack’s `packages` group |
 | [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/) | zsh/Emacs startup files and Pi's `mcp.json` |
 
