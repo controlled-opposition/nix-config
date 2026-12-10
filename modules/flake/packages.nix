@@ -67,16 +67,7 @@
           };
         };
       };
-    in
-    {
-      _module.args.pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
-
-      packages = lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) allPackages;
-
-      apps.update.program = pkgs.writeShellApplication {
+      updatePackages = pkgs.writeShellApplication {
         name = "update-packages";
         runtimeInputs = [ tack ];
         text = ''
@@ -84,5 +75,11 @@
           exec ${allPackages.epic-games-launcher.updateScript}
         '';
       };
+    in
+    {
+      packages = lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) allPackages;
+
+      apps.update.program = updatePackages;
+      checks.update-packages = updatePackages;
     };
 }
