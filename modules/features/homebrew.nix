@@ -8,7 +8,7 @@
       nix-homebrew = {
         enable = true;
         enableRosetta = true;
-        user = "everick";
+        user = config.system.primaryUser;
         autoMigrate = true;
         taps = {
           "homebrew/homebrew-core" = inputs.homebrew-core;
