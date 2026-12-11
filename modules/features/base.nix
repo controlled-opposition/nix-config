@@ -25,7 +25,8 @@
           pkgs.hyperfine
           pkgs.socat
           inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.tack
-        ];
+        ]
+        ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.bubblewrap;
         variables.EDITOR = "vim";
       };
     };
