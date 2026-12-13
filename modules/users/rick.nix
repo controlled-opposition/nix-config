@@ -37,6 +37,7 @@
       imports = [
         config.flake.modules.homeManager.base
         config.flake.modules.homeManager.emacs
+        config.flake.modules.homeManager.wallpaper
       ];
 
       home = {
