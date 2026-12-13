@@ -34,11 +34,6 @@ nixpkgs-lib = "nixpkgs"
 [inputs.flyline]
 url = "gh:HalFrgrd/flyline"
 
-[inputs.froststrap]
-url = "git+https://github.com/Froststrap/Froststrap"
-submodules = true
-exclude_follow = ["nixpkgs"]
-
 [inputs.helium-flake]
 url = "gh:amaanq/helium-flake"
 

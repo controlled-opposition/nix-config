@@ -9,7 +9,6 @@
     "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.132.0%2Bg6db2b82/Linux/EpicGamesLauncher-x86_64.AppImage",
     "flake-parts": "https://flakehub.com/f/hercules-ci/flake-parts/*.tar.gz",
     "flyline": "github:HalFrgrd/flyline",
-    "froststrap": "git+https://github.com/Froststrap/Froststrap",
     "helium-flake": "github:amaanq/helium-flake",
     "herdr-app-linux": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
     "herdr-app-macos": "https://releases.herdr.dev/app/{version}/herdr-app-macos-aarch64.tar.gz",
@@ -97,15 +96,6 @@
     "narHash": "sha256-pwkamaRlS2lX5zfYu0T7N0bxK9PqIXFIp/axXTCGH1c=",
     "lastModified": 1796756614,
     "public": true
-  },
-  "froststrap": {
-    "type": "git",
-    "url": "https://github.com/Froststrap/Froststrap",
-    "ref": "HEAD",
-    "rev": "74c8da0bdfd5fab8c149215b4f51b0521134e4de",
-    "narHash": "sha256-9mkRHd7gscMFw/yn4NA+vVNOHGdOE7qs1LZt4A000Ec=",
-    "lastModified": 1796802608,
-    "submodules": true
   },
   "helium-flake": {
     "type": "github",
