@@ -1,15 +1,9 @@
 { config, inputs, ... }:
 {
   flake.modules.generic.base =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       nixpkgs.config.allowUnfree = true;
-      nix = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        settings.experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
-      };
 
       environment = {
         systemPackages = [
@@ -25,10 +19,19 @@
           pkgs.hyperfine
           pkgs.socat
           inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.tack
-        ]
-        ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.bubblewrap;
+        ];
         variables.EDITOR = "vim";
       };
+    };
+
+  flake.modules.nixos.base =
+    { pkgs, ... }:
+    {
+      nix.settings.experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      environment.systemPackages = [ pkgs.bubblewrap ];
     };
 
   flake.modules.homeManager.base =

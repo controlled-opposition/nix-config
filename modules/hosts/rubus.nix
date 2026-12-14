@@ -7,6 +7,7 @@ in
     system = "x86_64-linux";
     modules = [
       generic.base
+      nixos.base
       nixos.determinate
       nixos.home-manager
       nixos.wsl

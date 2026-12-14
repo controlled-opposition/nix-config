@@ -8,9 +8,17 @@
       ...
     }:
     let
-      kernel = config.boot.kernelPackages.kernel;
-      kernelFile = config.system.boot.loader.kernelFile;
-      esp = lib.escapeShellArg config.boot.loader.efi.efiSysMountPoint;
+      inherit (config.boot.kernelPackages) kernel;
+      inherit (config.system.boot.loader) kernelFile;
+      kernelEfi = "${config.boot.loader.efi.efiSysMountPoint}/EFI/nixos/${baseNameOf kernel.outPath}-${kernelFile}.efi";
+      signKernel = pkgs.writeShellApplication {
+        name = "sign-citrus-kernel";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.sbsigntool
+        ];
+        text = builtins.readFile ./sign-kernel.sh;
+      };
       g60sdEdid = pkgs.runCommand "g60sd-hdmi-edid" { nativeBuildInputs = [ pkgs.python3 ]; } ''
         mkdir -p "$out/lib/firmware/edid"
         python3 ${./edid/g60sd-hdmi.py} ${./edid/g60sd-hdmi-native.bin} \
@@ -32,15 +40,7 @@
           systemd-boot = {
             enable = true;
             editor = false;
-            extraInstallCommands = ''
-              kernel=${esp}/EFI/nixos/${lib.escapeShellArg "${baseNameOf kernel.outPath}-${kernelFile}.efi"}
-              cert=/var/lib/sbctl/keys/db/db.pem
-              if ! ${lib.getExe' pkgs.sbsigntool "sbverify"} --cert "$cert" "$kernel" >/dev/null 2>&1; then
-                ${lib.getExe' pkgs.sbsigntool "sbsign"} --key /var/lib/sbctl/keys/db/db.key --cert "$cert" --output "$kernel.signed" "$kernel"
-                ${lib.getExe' pkgs.sbsigntool "sbverify"} --cert "$cert" "$kernel.signed"
-                ${lib.getExe' pkgs.coreutils "mv"} -f "$kernel.signed" "$kernel"
-              fi
-            '';
+            extraInstallCommands = "${lib.getExe signKernel} ${lib.escapeShellArg kernelEfi}";
           };
         };
 
@@ -53,11 +53,9 @@
       services.bootvine.enable = true;
 
       chaotic.cachyos-eac.enable = true;
-      specialisation.eac.configuration =
-        { pkgs, ... }:
-        {
-          boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
-        };
+      specialisation.eac.configuration = {
+        boot.kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
+      };
 
       hardware = {
         graphics = {
@@ -89,34 +87,7 @@
               SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0a12", ATTRS{idProduct}=="4007", TAG+="uaccess"
             '')
           ];
-          extraRules = ''
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3710", MODE="0666", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
-            SUBSYSTEM=="usb", ATTRS{idVendor}=="3710", ATTR{bInterfaceClass}=="03", MODE="0666", TAG+="uaccess", ENV{libsane_matched}="yes"
-
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff01", MODE:="0660", GROUP="input", TAG+="uaccess"
-            SUBSYSTEM=="usb", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff01", MODE:="0660", GROUP="input", TAG+="uaccess"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402", MODE:="0660", GROUP="input", TAG+="uaccess"
-
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff02", MODE:="0660", GROUP="input", TAG+="uaccess"
-            SUBSYSTEM=="usb", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff02", MODE:="0660", GROUP="input", TAG+="uaccess"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2403", MODE:="0660", GROUP="input", TAG+="uaccess"
-
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31e3", MODE:="0660", GROUP="input", TAG+="uaccess"
-            SUBSYSTEM=="usb", ATTRS{idVendor}=="31e3", MODE:="0660", GROUP="input", TAG+="uaccess"
-
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff01", TAG+="snap_chromium_chromedriver"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff01", TAG+="snap_chromium_chromium"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402", TAG+="snap_chromium_chromedriver"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2402", TAG+="snap_chromium_chromium"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff02", TAG+="snap_chromium_chromedriver"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="ff02", TAG+="snap_chromium_chromium"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2403", TAG+="snap_chromium_chromedriver"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="2403", TAG+="snap_chromium_chromium"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31e3", TAG+="snap_chromium_chromedriver"
-            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="31e3", TAG+="snap_chromium_chromium"
-
-            ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x15f3", TEST=="link/l1_aspm", ATTR{link/l1_aspm}="0"
-          '';
+          extraRules = builtins.readFile ./99-citrus.rules;
         };
       };
     };

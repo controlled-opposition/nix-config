@@ -6,7 +6,7 @@
 }:
 let
   inherit (release) version sources;
-  system = stdenvNoCC.hostPlatform.system;
+  inherit (stdenvNoCC.hostPlatform) system;
 in
 stdenvNoCC.mkDerivation {
   pname = "mise-bin";

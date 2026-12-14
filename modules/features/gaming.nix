@@ -10,8 +10,12 @@
 
       services.udev.packages = [ pkgs.dolphin-emu ];
 
-      programs.steam.enable = true;
-      programs.steam.gamescopeSession.enable = true;
-      programs.gamemode.enable = true;
+      programs = {
+        steam = {
+          enable = true;
+          gamescopeSession.enable = true;
+        };
+        gamemode.enable = true;
+      };
     };
 }

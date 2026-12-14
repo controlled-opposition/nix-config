@@ -7,7 +7,7 @@
 }:
 let
   inherit (release) version sources;
-  system = stdenvNoCC.hostPlatform.system;
+  inherit (stdenvNoCC.hostPlatform) system;
 in
 stdenvNoCC.mkDerivation {
   pname = "pi-bin";
@@ -20,9 +20,9 @@ stdenvNoCC.mkDerivation {
 
   dontStrip = true;
 
-  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
+  nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
 
-  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ libxcb ];
+  buildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux libxcb;
 
   installPhase = ''
     runHook preInstall

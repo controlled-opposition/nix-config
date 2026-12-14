@@ -7,7 +7,7 @@
 }:
 let
   inherit (release) version sources;
-  system = stdenvNoCC.hostPlatform.system;
+  inherit (stdenvNoCC.hostPlatform) system;
 in
 stdenvNoCC.mkDerivation {
   pname = "claude-code-bin";
@@ -21,7 +21,7 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [
     makeBinaryWrapper
   ]
-  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
+  ++ lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
 
   installPhase = ''
     runHook preInstall

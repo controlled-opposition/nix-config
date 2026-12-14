@@ -8,6 +8,7 @@ in
     modules = [
       generic.base
       generic.fonts
+      nixos.base
       nixos.determinate
       nixos.home-manager
       nixos.shell

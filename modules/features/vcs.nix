@@ -5,13 +5,13 @@ let
   };
 in
 {
-  flake.modules.homeManager.vcs = {
-    programs.git = {
+  flake.modules.homeManager.vcs.programs = {
+    git = {
       enable = true;
       settings = { inherit user; };
     };
 
-    programs.jujutsu = {
+    jujutsu = {
       enable = true;
       settings = {
         inherit user;
@@ -19,6 +19,6 @@ in
       };
     };
 
-    programs.jjui.enable = true;
+    jjui.enable = true;
   };
 }
