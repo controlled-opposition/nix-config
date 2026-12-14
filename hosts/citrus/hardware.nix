@@ -42,7 +42,7 @@ in
       };
     };
 
-    kernelPackages = inputs.chaotic.legacyPackages.x86_64-linux.linuxPackages_cachyos-lto-znver4;
+    kernelPackages = pkgs.linuxPackages_cachyos-lto-znver4;
     initrd.extraFirmwarePaths = [ "edid/g60sd-hdmi.bin" ];
     kernelParams = [ "amdgpu.dcfeaturemask=0x402" ];
   };

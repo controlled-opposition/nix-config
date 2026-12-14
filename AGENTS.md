@@ -12,29 +12,29 @@
 
 ## Layout
 
-| Path | Purpose |
-| --- | --- |
-| [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver imported by [`flake.nix`](./flake.nix) |
-| `nix/` | Flake infrastructure (pkgs/overlays, packages, formatter, devShell, generated `strictix` schemas, checks) |
-| `modules/common/` | Shared NixOS + nix-darwin modules (no OS branching) |
-| `modules/nixos/` | NixOS feature and user modules (`modules/nixos/users/`) |
-| `modules/darwin/` | nix-darwin feature and user modules (`modules/darwin/users/`) |
-| `modules/home/` | Home Manager feature and user modules (`modules/home/users/`) |
-| `hosts/` | Host entrypoints (`citrus`, `rubus`, `malus`) and host-specific hardware/settings |
-| `packages/<name>/package.nix` | Derivations for release artifacts pinned in Tack’s `packages` group |
-| [`treefmt.toml`](./treefmt.toml), [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`strictix.toml`](./strictix.toml), [`.strictixignore`](./.strictixignore), [`biome.json`](./biome.json), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Formatting, complexity, flatness, and language lint configs enforced by `nix flake check` |
-| [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/) | zsh/Emacs startup files and Pi's `mcp.json` |
+| Path                                                                                                                                                                                                                                                               | Purpose                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| [`.tack/`](./.tack/)                                                                                                                                                                                                                                               | Tack pins, lock, and generated Nix resolver imported by [`flake.nix`](./flake.nix)                        |
+| `nix/`                                                                                                                                                                                                                                                             | Flake infrastructure (pkgs/overlays, packages, formatter, devShell, generated `strictix` schemas, checks) |
+| `modules/common/`                                                                                                                                                                                                                                                  | Shared NixOS + nix-darwin modules (no OS branching)                                                       |
+| `modules/nixos/`                                                                                                                                                                                                                                                   | NixOS feature and user modules (`modules/nixos/users/`)                                                   |
+| `modules/darwin/`                                                                                                                                                                                                                                                  | nix-darwin feature and user modules (`modules/darwin/users/`)                                             |
+| `modules/home/`                                                                                                                                                                                                                                                    | Home Manager feature and user modules (`modules/home/users/`)                                             |
+| `hosts/`                                                                                                                                                                                                                                                           | Host entrypoints (`citrus`, `rubus`, `malus`) and host-specific hardware/settings                         |
+| `packages/<name>/package.nix`                                                                                                                                                                                                                                      | Derivations for release artifacts pinned in Tack’s `packages` group                                       |
+| [`treefmt.toml`](./treefmt.toml), [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`strictix.toml`](./strictix.toml), [`.strictixignore`](./.strictixignore), [`biome.json`](./biome.json), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Formatting, complexity, flatness, and language lint configs enforced by `nix flake check`                 |
+| [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/)                                                                                                                                                                                                             | Bash/zsh/Emacs startup files and Ghostty, Starship, mise, and Pi configs                                  |
 
 - Keep Emacs packages/runtime state and Pi credentials/sessions/downloaded packages machine-local.
 - Manage Pi settings with Home Manager; install executables with NixOS, nix-darwin, or Home Manager; add Pi extensions only when requested.
 
 ## Hosts
 
-| Host | System config | Home Manager user | System switch |
-| --- | --- | --- | --- |
-| `citrus` | `nixosConfigurations.citrus` | `rick` | `nh os switch . -H citrus` |
-| `rubus` | `nixosConfigurations.rubus` | `weasel` | `nh os switch . -H rubus` |
-| `malus` | `darwinConfigurations.malus` | `everick` | `nh darwin switch . -H malus` |
+| Host     | System config                | Home Manager user | System switch                 |
+| -------- | ---------------------------- | ----------------- | ----------------------------- |
+| `citrus` | `nixosConfigurations.citrus` | `rick`            | `nh os switch . -H citrus`    |
+| `rubus`  | `nixosConfigurations.rubus`  | `weasel`          | `nh os switch . -H rubus`     |
+| `malus`  | `darwinConfigurations.malus` | `everick`         | `nh darwin switch . -H malus` |
 
 ## Validate
 
