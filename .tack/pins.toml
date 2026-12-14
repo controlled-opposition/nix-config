@@ -19,6 +19,10 @@ exclude_follow = ["nixpkgs"]
 url = "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz"
 exclude_follow = ["nixpkgs"]
 
+[inputs.egl-umu]
+url = "github:Open-Wine-Components/egl-umu"
+type = "fetch"
+
 [inputs.flyline]
 url = "github:HalFrgrd/flyline"
 
@@ -73,9 +77,6 @@ tags_from = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-
 url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/darwin-arm64/claude"
 tag = "{version}"
 tags_from = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/latest"
-
-[inputs.packages.egl-umu]
-url = "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu"
 
 [inputs.packages.epic-games-launcher]
 url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage"

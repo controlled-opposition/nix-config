@@ -46,7 +46,7 @@ appimageTools.wrapType2 {
   extraInstallCommands = ''
     mkdir -p "$out/libexec"
     mv "$out/bin/epic-games-launcher" "$out/libexec/EpicGamesLauncher"
-    install -m755 ${eglUmu} "$out/libexec/egl-umu"
+    install -m755 ${eglUmu}/egl-umu "$out/libexec/egl-umu"
     substituteInPlace "$out/libexec/egl-umu" \
       --replace-fail '#!/bin/bash' '#!${lib.getExe bash}' \
       --replace-fail 'EGL_UMU_VERSION=1' 'EGL_UMU_VERSION=1

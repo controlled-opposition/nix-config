@@ -5,7 +5,7 @@
     "claude-code-linux": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/linux-x64/claude",
     "claude-code-macos": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/darwin-arm64/claude",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
-    "egl-umu": "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu",
+    "egl-umu": "github:Open-Wine-Components/egl-umu",
     "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage",
     "flyline": "github:HalFrgrd/flyline",
     "helium-flake": "github:amaanq/helium-flake",
@@ -69,10 +69,17 @@
     "lastModified": 1796939874
   },
   "egl-umu": {
-    "type": "fixed",
-    "url": "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu",
-    "sha256": "sha256-IZC9U1dOpkDj+P/EYbiU3N9pYYvI89lN0yOoRVZm61U=",
-    "unpack": "file"
+    "type": "github",
+    "owner": "Open-Wine-Components",
+    "repo": "egl-umu",
+    "rev": "98a8fba298911915b7e98cb45018c41d1836603e",
+    "narHash": "sha256-B/ychBf7JQfCv9pcCG1rg9kU17IOKPH7TpaREGF6gO0=",
+    "lastModified": 1796279778,
+    "archive": {
+      "hash": "sha256-ibAB2w3oyjxnWzfxoy5m+tey2T2nY4o4FuhdvllQMmQ=",
+      "outHash": "sha256-fW4O2Z8DHldv2YAbuULi14HAQiealk07KBvLn1Fvt0Q="
+    },
+    "public": true
   },
   "epic-games-launcher": {
     "type": "fixed",
