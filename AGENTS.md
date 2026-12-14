@@ -14,13 +14,15 @@
 
 | Path | Purpose |
 | --- | --- |
-| [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver; `flake.nix` exposes the outputs via `flake-parts` and `import-tree` |
-| `modules/flake/` | Flake infrastructure (`perSystem` outputs, systems, nixpkgs, checks, formatter, devShell, packages) |
-| `modules/features/` | Cross-cutting dendritic feature modules publishing `flake.modules.{generic,nixos,darwin,homeManager}.*` |
-| `modules/users/` | User definitions (OS user + Home Manager module and wiring) |
-| `modules/hosts/` | Host assembly (`flake.{nixos,darwin}Configurations.*` and host-specific hardware/settings; `_`-prefixed files are ignored by `import-tree`) |
+| [`.tack/`](./.tack/) | Tack pins, lock, and generated Nix resolver imported by [`flake.nix`](./flake.nix) |
+| `nix/` | Flake infrastructure (pkgs/overlays, packages, formatter, devShell, generated `strictix` schemas, checks) |
+| `modules/common/` | Shared NixOS + nix-darwin modules (no OS branching) |
+| `modules/nixos/` | NixOS feature and user modules (`modules/nixos/users/`) |
+| `modules/darwin/` | nix-darwin feature and user modules (`modules/darwin/users/`) |
+| `modules/home/` | Home Manager feature and user modules (`modules/home/users/`) |
+| `hosts/` | Host entrypoints (`citrus`, `rubus`, `malus`) and host-specific hardware/settings |
 | `packages/<name>/package.nix` | Derivations for release artifacts pinned in Tack’s `packages` group |
-| [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`.strictixignore`](./.strictixignore), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Complexity, flatness, and language lint configs enforced by `nix flake check` |
+| [`treefmt.toml`](./treefmt.toml), [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`strictix.toml`](./strictix.toml), [`.strictixignore`](./.strictixignore), [`biome.json`](./biome.json), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Formatting, complexity, flatness, and language lint configs enforced by `nix flake check` |
 | [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/) | zsh/Emacs startup files and Pi's `mcp.json` |
 
 - Keep Emacs packages/runtime state and Pi credentials/sessions/downloaded packages machine-local.
@@ -54,7 +56,10 @@ mise bootstrap dotfiles status
 ```
 
 To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packages or runtime state:
-`mise bootstrap --only repos,dotfiles --update`
+
+```sh
+mise bootstrap --only repos,dotfiles --update
+```
 
 ## Update dependencies
 
