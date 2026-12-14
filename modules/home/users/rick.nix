@@ -9,25 +9,22 @@
   home = {
     stateVersion = "26.05";
 
-    packages = builtins.attrValues {
-      helium-flake = inputPackages."helium-flake".default;
-
-      inherit (pkgs)
-        btop
-        discord
-        fastfetch
-        obsidian
-        spotify
-        tmux
-        vscode
-        faugus-launcher
-        jujutsu
-        yazi
-        zsh
-        libtool
-        google-chrome
-        unsloth-desktop
-        ;
-    };
+    packages = [
+      inputPackages."helium-flake".default
+      pkgs.btop
+      pkgs.discord
+      pkgs.fastfetch
+      pkgs.obsidian
+      pkgs.spotify
+      pkgs.tmux
+      pkgs.vscode
+      pkgs.faugus-launcher
+      pkgs.jujutsu
+      pkgs.yazi
+      pkgs.zsh
+      pkgs.libtool
+      pkgs.google-chrome
+      pkgs.unsloth-desktop
+    ];
   };
 }

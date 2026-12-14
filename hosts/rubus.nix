@@ -15,13 +15,11 @@
     ];
   };
 
-  environment.systemPackages = builtins.attrValues {
-    inherit (pkgs)
-      cmake
-      gcc
-      gnumake
-      ;
-  };
+  environment.systemPackages = [
+    pkgs.cmake
+    pkgs.gcc
+    pkgs.gnumake
+  ];
 
   services.pulseaudio.enable = true;
   programs.nix-ld.enable = true;

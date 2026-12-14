@@ -1,4 +1,4 @@
-{ localPackages, pkgs, ... }:
+{ localPackages, ... }:
 {
   programs = {
     direnv = {
@@ -7,10 +7,7 @@
       enableNushellIntegration = true;
     };
 
-    ghostty = {
-      enable = true;
-      package = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
-    };
+    ghostty.enable = true;
 
     mise = {
       enable = true;

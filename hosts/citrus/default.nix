@@ -37,19 +37,14 @@
     ];
   };
 
-  environment.systemPackages =
-    builtins.attrValues {
-      inherit (pkgs)
-        nh
-        gh
-        t3code
-        wl-clipboard
-        unrar
-        ;
-    }
-    ++ [
-      inputPackages.quadra.quadra
-    ];
+  environment.systemPackages = [
+    pkgs.nh
+    pkgs.gh
+    pkgs.t3code
+    pkgs.wl-clipboard
+    pkgs.unrar
+    inputPackages.quadra.quadra
+  ];
 
   programs = {
     nix-ld.enable = true;

@@ -31,12 +31,10 @@
     computerName = "malus";
   };
 
-  environment.systemPackages = builtins.attrValues {
-    inherit (pkgs)
-      nh
-      gh
-      ;
-  };
+  environment.systemPackages = [
+    pkgs.nh
+    pkgs.gh
+  ];
 
   system.stateVersion = 6;
 }

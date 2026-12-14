@@ -7,15 +7,13 @@
   home = {
     stateVersion = "25.11";
 
-    packages = builtins.attrValues {
-      inherit (pkgs)
-        jujutsu
-        nh
-        obsidian
-        spotify-player
-        tmux
-        zellij
-        ;
-    };
+    packages = [
+      pkgs.jujutsu
+      pkgs.nh
+      pkgs.obsidian
+      pkgs.spotify-player
+      pkgs.tmux
+      pkgs.zellij
+    ];
   };
 }

@@ -22,6 +22,27 @@ rule:
   kind: identifier
   regex: ^(isLinux|isDarwin)$
 ---
+id: nix-module-no-if
+language: nix
+severity: error
+message: Avoid `if` expressions in host and module configs; split into separate modules
+files:
+  - hosts/**
+  - modules/**
+rule:
+  kind: if_expression
+---
+id: nix-module-no-attrvalues
+language: nix
+severity: error
+message: Avoid `attrValues` in host and module configs; use plain lists
+files:
+  - hosts/**
+  - modules/**
+rule:
+  kind: identifier
+  regex: ^attrValues$
+---
 id: nix-multiline-string
 language: nix
 severity: error

@@ -1,19 +1,17 @@
 { pkgs, ... }:
 {
-  home.packages = builtins.attrValues {
-    inherit (pkgs)
-      nixd
-      nil
-      nixfmt
-      shfmt
-      statix
-      deadnix
-      shellcheck
-      rustup
-      python3
-      gcc
-      gnumake
-      cmake
-      ;
-  };
+  home.packages = [
+    pkgs.nixd
+    pkgs.nil
+    pkgs.nixfmt
+    pkgs.shfmt
+    pkgs.statix
+    pkgs.deadnix
+    pkgs.shellcheck
+    pkgs.rustup
+    pkgs.python3
+    pkgs.gcc
+    pkgs.gnumake
+    pkgs.cmake
+  ];
 }
