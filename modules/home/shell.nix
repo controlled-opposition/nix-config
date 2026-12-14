@@ -1,4 +1,4 @@
-{ inputPackages, pkgs, ... }:
+{ localPackages, pkgs, ... }:
 {
   programs = {
     direnv = {
@@ -14,7 +14,7 @@
 
     mise = {
       enable = true;
-      package = inputPackages.self.mise-bin;
+      package = localPackages.mise-bin;
       enableNushellIntegration = true;
     };
 

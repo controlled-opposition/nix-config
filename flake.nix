@@ -4,9 +4,7 @@
   outputs =
     { self }:
     let
-      inputs = (import ./.tack) // {
-        inherit self;
-      };
+      inputs = import ./.tack;
       inherit (inputs.nixpkgs) lib;
       systems = [
         "x86_64-linux"
@@ -14,6 +12,7 @@
       ];
       perSystem = import ./nix/pkgs.nix { inherit inputs; };
       forAllSystems = f: lib.genAttrs systems (system: f (perSystem system));
+      packagesFor = ps: import ./nix/packages.nix (ps // { inherit inputs; });
       specialArgsFor =
         system:
         let
@@ -22,6 +21,7 @@
         {
           inherit inputs;
           inherit (ps) inputPackages;
+          localPackages = (packagesFor ps).packages;
         };
       mkApp = drv: {
         type = "app";
@@ -44,7 +44,6 @@
         specialArgs = specialArgsFor "aarch64-darwin";
         modules = [ ./hosts/malus.nix ];
       };
-      packagesFor = ps: import ./nix/packages.nix (ps // { inherit inputs; });
       formatterFor = ps: import ./nix/formatter.nix ps;
     in
     {
@@ -60,7 +59,7 @@
         import ./nix/devshell.nix (
           ps
           // {
-            inherit (packagesFor ps) packages;
+            localPackages = (packagesFor ps).packages;
             formatter = formatterFor ps;
           }
         )

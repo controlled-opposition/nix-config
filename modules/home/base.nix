@@ -1,4 +1,4 @@
-{ inputPackages, pkgs, ... }:
+{ localPackages, pkgs, ... }:
 {
   imports = [
     ./shell.nix
@@ -14,8 +14,8 @@
     pkgs.starship
     pkgs.yazi
     pkgs.antidote
-    inputPackages.self.herdr-bin
-    inputPackages.self.claude-code-bin
-    inputPackages.self.herdr-app-bin
+    localPackages.herdr-bin
+    localPackages.claude-code-bin
+    localPackages.herdr-app-bin
   ];
 }

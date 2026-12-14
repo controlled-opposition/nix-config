@@ -1,4 +1,4 @@
-{ inputPackages, ... }:
+{ inputPackages, localPackages, ... }:
 {
   environment.pathsToLink = [ "/share/antidote" ];
 
@@ -6,6 +6,6 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    extraSpecialArgs = { inherit inputPackages; };
+    extraSpecialArgs = { inherit inputPackages localPackages; };
   };
 }

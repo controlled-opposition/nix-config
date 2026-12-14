@@ -1,8 +1,8 @@
-{ inputPackages, pkgs, ... }:
+{ localPackages, pkgs, ... }:
 {
   environment.systemPackages = [
     pkgs.dolphin-emu
-    inputPackages.self.epic-games-launcher
+    localPackages.epic-games-launcher
   ];
 
   services.udev.packages = [ pkgs.dolphin-emu ];

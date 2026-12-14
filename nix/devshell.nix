@@ -1,7 +1,7 @@
 {
   formatter,
   inputPackages,
-  packages,
+  localPackages,
   pkgs,
   ...
 }:
@@ -10,7 +10,7 @@
     packages = [
       pkgs.ast-grep
       pkgs.bun
-      packages.mise-bin
+      localPackages.mise-bin
       pkgs.nil
       pkgs.nixd
       pkgs.nixf-diagnose

@@ -1,7 +1,7 @@
-{ inputPackages, ... }:
+{ localPackages, ... }:
 {
   programs.omniwm = {
     enable = true;
-    package = inputPackages.self.omniwm-bin;
+    package = localPackages.omniwm-bin;
   };
 }
