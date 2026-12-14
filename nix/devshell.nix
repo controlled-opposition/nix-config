@@ -9,15 +9,18 @@
   default = pkgs.mkShellNoCC {
     packages = [
       pkgs.ast-grep
+      pkgs.biome
       pkgs.bun
       localPackages.mise-bin
       pkgs.nil
       pkgs.nixd
       pkgs.nixf-diagnose
+      pkgs.nufmt
       pkgs.nu-lint
       pkgs.ruff
       pkgs.shellcheck
       pkgs.shfmt
+      pkgs.tombi
       pkgs.ty
       inputPackages.strictix.default
       formatter

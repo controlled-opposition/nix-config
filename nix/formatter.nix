@@ -9,6 +9,14 @@ let
       done
     '';
   };
+  tombiOffline = pkgs.writeShellApplication {
+    name = "tombi-offline";
+    runtimeInputs = [ pkgs.tombi ];
+    text = ''
+      export TOMBI_CACHE_HOME="''${TOMBI_CACHE_HOME:-''${TMPDIR:-/tmp}/tombi-cache}"
+      exec tombi "$@"
+    '';
+  };
 in
 pkgs.treefmt.withConfig {
   configFile = ../treefmt.toml;
@@ -16,10 +24,11 @@ pkgs.treefmt.withConfig {
     pkgs.biome
     pkgs.deadnix
     pkgs.nixfmt
+    pkgs.nufmt
     pkgs.ruff
     pkgs.shellcheck
     pkgs.shfmt
     statixFix
-    pkgs.taplo
+    tombiOffline
   ];
 }

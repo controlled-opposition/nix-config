@@ -18,6 +18,9 @@ includes = [
   "*.json",
   "*.jsonc",
   "*.css",
+  "*.yml",
+  "*.yaml",
+  "*.md",
 ]
 options = [
   "check",
@@ -41,6 +44,10 @@ priority = 1
 command = "nixfmt"
 includes = ["*.nix"]
 priority = 2
+
+[formatter.nufmt]
+command = "nufmt"
+includes = ["*.nu"]
 
 [formatter.ruff-check]
 command = "ruff"
@@ -71,8 +78,15 @@ options = [
 ]
 priority = 2
 
-[formatter.taplo]
-command = "taplo"
+[formatter.tombi-format]
+command = "tombi-offline"
 includes = ["*.toml"]
 excludes = ["strictix.toml"]
-options = ["format"]
+options = ["format", "--offline", "--no-cache", "--error-on-warnings"]
+priority = 1
+
+[formatter.tombi-lint]
+command = "tombi-offline"
+includes = ["*.toml"]
+options = ["lint", "--offline", "--no-cache", "--error-on-warnings"]
+priority = 2
