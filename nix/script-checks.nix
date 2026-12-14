@@ -21,19 +21,31 @@ let
     inherit root;
     fileset = root + "/dotfiles/zsh";
   };
+  suppressionExtensions = [
+    "bash"
+    "cjs"
+    "css"
+    "js"
+    "jsonc"
+    "jsx"
+    "mjs"
+    "nix"
+    "nu"
+    "py"
+    "sh"
+    "toml"
+    "ts"
+    "tsx"
+    "yaml"
+    "yml"
+  ];
   suppressionFiles = lib.fileset.toSource {
     inherit root;
     fileset = lib.fileset.difference (lib.fileset.unions [
       (root + "/.envrc")
       (root + "/dotfiles/bash")
       (root + "/dotfiles/zsh")
-      (lib.fileset.fileFilter (file: file.hasExt "nix") root)
-      (lib.fileset.fileFilter (file: file.hasExt "py") root)
-      (lib.fileset.fileFilter (file: file.hasExt "nu") root)
-      (lib.fileset.fileFilter (file: file.hasExt "sh") root)
-      (lib.fileset.fileFilter (file: file.hasExt "bash") root)
-      (lib.fileset.fileFilter (file: file.hasExt "js") root)
-      (lib.fileset.fileFilter (file: file.hasExt "ts") root)
+      (lib.fileset.fileFilter (file: builtins.any file.hasExt suppressionExtensions) root)
     ]) generatedFiles;
   };
 in
@@ -60,7 +72,7 @@ in
   no-suppressions = mkCheck "no-suppressions" [ pkgs.ripgrep ] ''
     cd ${suppressionFiles}
     status=0
-    rg -n '(#|//)[[:space:]]*(ast-grep-ignore|biome-ignore|noqa\b|ruff:[[:space:]]*noqa|shellcheck[[:space:]]+disable=|nu-lint-ignore|type:[[:space:]]*ignore|ty:[[:space:]]*ignore|strictix:[[:space:]]*disable|strictix[-_:]?ignore)' . || status=$?
+    rg -n '((#|//|/\*)[[:space:]]*(ast-grep-ignore|biome-ignore|noqa\b|ruff:[[:space:]]*noqa|shellcheck[[:space:]]+disable=|nu-lint-ignore|type:[[:space:]]*ignore|ty:[[:space:]]*ignore|strictix:[[:space:]]*disable|strictix[-_:]?ignore)|#[:]tombi\b)' . || status=$?
     test "$status" -eq 1
   '';
 }

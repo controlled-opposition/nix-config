@@ -43,4 +43,6 @@ run = [
   "nix --option warn-dirty false fmt",
   "nix --option warn-dirty false flake check",
   "nix --option warn-dirty false eval .#darwinConfigurations.malus.config.system.build.toplevel.drvPath",
+  "nix --option warn-dirty false eval .#formatter.aarch64-darwin.drvPath",
+  "nix --option warn-dirty false eval .#devShells.aarch64-darwin.default.drvPath",
 ]
