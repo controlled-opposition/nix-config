@@ -25,12 +25,6 @@ exclude_follow = ["nixpkgs"]
 url = "fh:DeterminateSystems/determinate/*"
 exclude_follow = ["nixpkgs"]
 
-[inputs.flake-parts]
-url = "fh:hercules-ci/flake-parts/*"
-
-[inputs.flake-parts.follows]
-nixpkgs-lib = "nixpkgs"
-
 [inputs.flyline]
 url = "gh:HalFrgrd/flyline"
 
@@ -47,9 +41,6 @@ type = "fetch"
 [inputs.homebrew-core]
 url = "gh:homebrew/homebrew-core"
 type = "fetch"
-
-[inputs.import-tree]
-url = "gh:vic/import-tree"
 
 [inputs.laminix]
 url = "gh:jackboykin/laminix"
@@ -78,9 +69,6 @@ url = "gh:y0usaf/strictix"
 [inputs.tack]
 url = "gh:manic-systems/tack/v2.0.0"
 exclude_follow = ["nixpkgs"]
-
-[inputs.treefmt-nix]
-url = "fh:numtide/treefmt-nix/*"
 
 [inputs.packages.claude-code-linux]
 url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/linux-x64/claude"

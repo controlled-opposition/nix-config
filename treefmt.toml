@@ -1,0 +1,78 @@
+on-unmatched = "info"
+tree-root-file = "flake.nix"
+excludes = [
+  ".tack/default.nix",
+  ".tack/pins.lock.json",
+  "hosts/citrus/hardware-configuration.nix",
+]
+
+[formatter.biome]
+command = "biome"
+includes = [
+  "*.js",
+  "*.ts",
+  "*.mjs",
+  "*.cjs",
+  "*.jsx",
+  "*.tsx",
+  "*.json",
+  "*.jsonc",
+  "*.css",
+]
+options = [
+  "check",
+  "--write",
+  "--no-errors-on-unmatched",
+  "--error-on-warnings",
+]
+
+[formatter.deadnix]
+command = "deadnix"
+includes = ["*.nix"]
+options = ["--edit"]
+priority = 1
+
+[formatter.statix]
+command = "statix-fix"
+includes = ["*.nix"]
+priority = 1
+
+[formatter.nixfmt]
+command = "nixfmt"
+includes = ["*.nix"]
+priority = 2
+
+[formatter.ruff-check]
+command = "ruff"
+includes = ["*.py", "*.pyi"]
+options = ["check", "--fix"]
+priority = 1
+
+[formatter.ruff-format]
+command = "ruff"
+includes = ["*.py", "*.pyi"]
+options = ["format"]
+priority = 2
+
+[formatter.shfmt]
+command = "shfmt"
+includes = ["*.sh", "*.bash", "*.envrc", "*.envrc.*", "dotfiles/bash/*"]
+options = ["-w", "-i", "2", "-s"]
+priority = 1
+
+[formatter.shellcheck]
+command = "shellcheck"
+includes = ["*.sh", "*.bash", "*.envrc", "*.envrc.*", "dotfiles/bash/*"]
+options = [
+  "-x",
+  "-P",
+  "SCRIPTDIR",
+  "--enable=add-default-case,avoid-negated-conditions,avoid-nullary-conditions,check-set-e-suppressed,check-unassigned-uppercase,deprecate-which,quote-safe-variables,require-double-brackets,useless-use-of-cat",
+]
+priority = 2
+
+[formatter.taplo]
+command = "taplo"
+includes = ["*.toml"]
+excludes = ["strictix.toml"]
+options = ["format"]

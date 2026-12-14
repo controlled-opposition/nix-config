@@ -7,7 +7,6 @@
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
     "egl-umu": "https://raw.githubusercontent.com/Open-Wine-Components/egl-umu/98a8fba298911915b7e98cb45018c41d1836603e/egl-umu",
     "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage",
-    "flake-parts": "https://flakehub.com/f/hercules-ci/flake-parts/*.tar.gz",
     "flyline": "github:HalFrgrd/flyline",
     "helium-flake": "github:amaanq/helium-flake",
     "herdr-app-linux": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
@@ -17,7 +16,6 @@
     "home-manager": "https://flakehub.com/f/nix-community/home-manager/0.1.tar.gz",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
-    "import-tree": "github:vic/import-tree",
     "laminix": "github:jackboykin/laminix",
     "mise-linux": "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-linux-x64-musl.tar.gz",
     "mise-macos": "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-macos-arm64.tar.gz",
@@ -32,8 +30,7 @@
     "pi-macos": "https://github.com/earendil-works/pi/releases/download/{tag}/pi-darwin-arm64.tar.gz",
     "quadra": "github:quadrahq/quadra",
     "strictix": "github:y0usaf/strictix",
-    "tack": "github:manic-systems/tack/v2.0.0",
-    "treefmt-nix": "https://flakehub.com/f/numtide/treefmt-nix/*.tar.gz"
+    "tack": "github:manic-systems/tack/v2.0.0"
   },
   "bootvine": {
     "type": "git",
@@ -82,12 +79,6 @@
     "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage",
     "sha256": "sha256-ioc7iCLSI9WW7iVOiUISyX/7Y/PG0fYdyOXD2qfBTk0=",
     "unpack": "file"
-  },
-  "flake-parts": {
-    "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/hercules-ci/flake-parts/0.1.503+rev-63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc/01a23547-26f9-7243-839b-633a12fda65d/source.tar.gz?rev=63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc&revCount=503",
-    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
-    "lastModified": 1796190186
   },
   "flyline": {
     "type": "github",
@@ -169,15 +160,6 @@
       "hash": "sha256-sfF1iV3/uWT/aarF1AtPMFAHdAePEXj4rj5hczvlP0k=",
       "outHash": "sha256-FTmCMha2YDKcI7dg/kg2bru3IdDrs75ZXE59MwE9EQY="
     },
-    "public": true
-  },
-  "import-tree": {
-    "type": "github",
-    "owner": "vic",
-    "repo": "import-tree",
-    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
-    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
-    "lastModified": 1788467110,
     "public": true
   },
   "laminix": {
@@ -299,11 +281,5 @@
     "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
     "lastModified": 1795730888,
     "public": true
-  },
-  "treefmt-nix": {
-    "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/numtide/treefmt-nix/0.1.701+rev-a6b1779a5e91ce6f4533c1dba3317c5f2d71510a/01a25427-c3da-7723-9a11-8c2d93da1645/source.tar.gz?rev=a6b1779a5e91ce6f4533c1dba3317c5f2d71510a&revCount=701",
-    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
-    "lastModified": 1796708223
   }
 }

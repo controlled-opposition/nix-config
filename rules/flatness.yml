@@ -5,27 +5,32 @@ message: Avoid `with` expressions
 rule:
   kind: with_expression
 ---
-id: nix-generic-os-branch
+id: nix-no-rec
 language: nix
 severity: error
-message: Avoid OS branching in generic modules; split into nixos/darwin modules
+message: Avoid `rec` attribute sets; use `let ... in` bindings
+rule:
+  kind: rec_attrset_expression
+---
+id: nix-common-os-branch
+language: nix
+severity: error
+message: Avoid OS branching in common modules; split into nixos/darwin modules
+files:
+  - modules/common/**
 rule:
   kind: identifier
   regex: ^(isLinux|isDarwin)$
-  inside:
-    kind: binding
-    stopBy: end
-    has:
-      kind: attrpath
-      regex: ^flake\.modules\.generic\b
 ---
 id: nix-multiline-string
 language: nix
 severity: error
 message: Multiline string exceeds 20 lines; extract to a standalone file
 rule:
-  kind: indented_string_expression
-  regex: '(?:[^\n]*\n){20}'
+  any:
+    - kind: indented_string_expression
+    - kind: string_expression
+  regex: '(?:[^\n]*\n){21}'
 ---
 id: sh-nesting
 language: bash

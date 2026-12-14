@@ -1,0 +1,12 @@
+{ inputs, ... }:
+{
+  imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
+
+  services.flatpak = {
+    enable = true;
+    packages = [
+      "org.vinegarhq.Sober"
+      "io.github.TeamWheelWizard.WheelWizard"
+    ];
+  };
+}
