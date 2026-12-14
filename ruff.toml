@@ -1,7 +1,9 @@
-target-version = "py312"
+target-version = "py314"
 
 [lint]
-select = ["ALL"]
+preview = true
+explicit-preview-rules = true
+select = ["ALL", "PLR1702"]
 ignore = ["COM812", "CPY", "D", "EM101", "EM102", "INP001", "ISC001", "TRY003"]
 
 [lint.mccabe]
@@ -10,5 +12,6 @@ max-complexity = 6
 [lint.pylint]
 max-args = 5
 max-branches = 6
+max-nested-blocks = 3
 max-returns = 4
 max-statements = 30
