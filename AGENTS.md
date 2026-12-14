@@ -8,6 +8,7 @@
 - Do not add content to `README.md` (formatting is fine). Add other docs only when requested; link to config files instead of duplicating options or shortcuts.
 - Update `AGENTS.md` when hosts, layout, or validation commands change.
 - Never activate a configuration on a different machine.
+- Do not weaken, disable, suppress, exclude, or remove validation rules to make an implementation pass without explicit user approval.
 
 ## Layout
 
