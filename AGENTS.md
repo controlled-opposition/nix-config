@@ -19,6 +19,7 @@
 | `modules/users/` | User definitions (OS user + Home Manager module and wiring) |
 | `modules/hosts/` | Host assembly (`flake.{nixos,darwin}Configurations.*` and host-specific hardware/settings; `_`-prefixed files are ignored by `import-tree`) |
 | `packages/<name>/package.nix` | Derivations for release artifacts pinned in Tack’s `packages` group |
+| [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`.strictixignore`](./.strictixignore), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Complexity, flatness, and language lint configs enforced by `nix flake check` |
 | [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/) | zsh/Emacs startup files and Pi's `mcp.json` |
 
 - Keep Emacs packages/runtime state and Pi credentials/sessions/downloaded packages machine-local.

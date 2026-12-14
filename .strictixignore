@@ -1,0 +1,2 @@
+.tack/default.nix
+modules/hosts/citrus/_hardware-configuration.nix

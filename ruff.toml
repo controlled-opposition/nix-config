@@ -1,0 +1,14 @@
+target-version = "py312"
+
+[lint]
+select = ["ALL"]
+ignore = ["COM812", "CPY", "D", "EM101", "EM102", "INP001", "ISC001", "TRY003"]
+
+[lint.mccabe]
+max-complexity = 6
+
+[lint.pylint]
+max-args = 5
+max-branches = 6
+max-returns = 4
+max-statements = 30

@@ -72,6 +72,9 @@ url = "gh:nix-community/NixOS-WSL"
 [inputs.quadra]
 url = "gh:quadrahq/quadra"
 
+[inputs.strictix]
+url = "gh:y0usaf/strictix"
+
 [inputs.tack]
 url = "gh:manic-systems/tack/v2.0.0"
 exclude_follow = ["nixpkgs"]

@@ -31,6 +31,7 @@
     "pi-linux": "https://github.com/earendil-works/pi/releases/download/{tag}/pi-linux-x64.tar.gz",
     "pi-macos": "https://github.com/earendil-works/pi/releases/download/{tag}/pi-darwin-arm64.tar.gz",
     "quadra": "github:quadrahq/quadra",
+    "strictix": "github:y0usaf/strictix",
     "tack": "github:manic-systems/tack/v2.0.0",
     "treefmt-nix": "https://flakehub.com/f/numtide/treefmt-nix/*.tar.gz"
   },
@@ -279,6 +280,15 @@
     "rev": "b115803366d7ddb9d1789d3cf80b883796d1230f",
     "narHash": "sha256-IyXMxHwwAMEvF8u52WOJK9kOSshSNllzgdCT+gREEO8=",
     "lastModified": 1797040099,
+    "public": true
+  },
+  "strictix": {
+    "type": "github",
+    "owner": "y0usaf",
+    "repo": "strictix",
+    "rev": "e5b6d76cb99a3d8535057deee6ab7827cba7f4ed",
+    "narHash": "sha256-JiT23HgE9sDfOjl3Dihib7aPGNSHWs8DrtflbCewWVw=",
+    "lastModified": 1796972563,
     "public": true
   },
   "tack": {
