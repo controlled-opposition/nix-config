@@ -23,9 +23,9 @@
 | `hosts/`                                                                                                                                                                                                                                                           | Host entrypoints (`citrus`, `rubus`, `malus`) and host-specific hardware/user/Home Manager settings       |
 | `packages/<name>/package.nix`                                                                                                                                                                                                                                      | Derivations for release artifacts pinned in Tack’s `packages` group                                       |
 | [`treefmt.toml`](./treefmt.toml), [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`strictix.toml`](./strictix.toml), [`.strictixignore`](./.strictixignore), [`biome.json`](./biome.json), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Formatting, complexity, flatness, and language lint configs enforced by `nix flake check`                 |
-| [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/)                                                                                                                                                                                                             | Bash/zsh/Emacs startup files and Ghostty, Starship, mise, and Pi configs                                  |
+| [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/)                                                                                                                                                                                                             | Bash/zsh startup files and Ghostty, Starship, mise, and Pi configs                                        |
 
-- Keep Emacs packages/runtime state and Pi credentials/sessions/downloaded packages machine-local.
+- Keep Pi credentials/sessions/downloaded packages machine-local.
 - Manage Pi settings with Home Manager; install executables with NixOS, nix-darwin, or Home Manager; add Pi extensions only when requested.
 
 ## Hosts
@@ -50,15 +50,8 @@ Switch the system first so Home Manager releases old links. Inspect and back up 
 
 ```sh
 mise trust ./mise.toml
-mise bootstrap repos apply --dry-run && mise bootstrap repos apply
-mise bootstrap dotfiles apply --dry-run && mise bootstrap --only repos,dotfiles
+mise bootstrap dotfiles apply --dry-run && mise bootstrap dotfiles apply
 mise bootstrap dotfiles status
-```
-
-To refresh upstream Emacs startup copies in `~/.emacs.d` without touching packages or runtime state:
-
-```sh
-mise bootstrap --only repos,dotfiles --update
 ```
 
 ## Update dependencies
