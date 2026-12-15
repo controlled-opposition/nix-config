@@ -6,7 +6,9 @@
 }:
 {
   imports = [
+    ../../modules/common/base.nix
     ../../modules/common/fonts.nix
+    ../../modules/common/home-manager.nix
     ../../modules/nixos/base.nix
     ../../modules/nixos/shell.nix
     ../../modules/nixos/tailscale.nix

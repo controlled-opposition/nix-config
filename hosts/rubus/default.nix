@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   imports = [
+    ../../modules/common/base.nix
+    ../../modules/common/home-manager.nix
     ../../modules/nixos/base.nix
     ../../modules/nixos/wsl.nix
   ];

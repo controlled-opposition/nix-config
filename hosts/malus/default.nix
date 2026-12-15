@@ -1,7 +1,9 @@
 { localPackages, pkgs, ... }:
 {
   imports = [
+    ../../modules/common/base.nix
     ../../modules/common/fonts.nix
+    ../../modules/common/home-manager.nix
     ../../modules/darwin/base.nix
     ../../modules/darwin/shell.nix
     ../../modules/darwin/tailscale.nix

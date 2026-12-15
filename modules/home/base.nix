@@ -1,12 +1,5 @@
 { localPackages, pkgs, ... }:
 {
-  imports = [
-    ./shell.nix
-    ./vcs.nix
-    ./dev-tools.nix
-    ./pi.nix
-  ];
-
   home.packages = [
     pkgs.bun
     pkgs.nodejs

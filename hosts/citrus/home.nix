@@ -2,6 +2,10 @@
 {
   imports = [
     ../../modules/home/base.nix
+    ../../modules/home/shell.nix
+    ../../modules/home/vcs.nix
+    ../../modules/home/dev-tools.nix
+    ../../modules/home/pi.nix
     ../../modules/home/emacs.nix
     ../../modules/home/wallpaper.nix
   ];
