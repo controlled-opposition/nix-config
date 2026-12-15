@@ -7,6 +7,7 @@
     pkgs.starship
     pkgs.yazi
     pkgs.antidote
+    pkgs.obsidian
     localPackages.herdr-bin
     localPackages.claude-code-bin
     localPackages.codex-bin

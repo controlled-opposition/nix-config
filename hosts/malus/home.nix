@@ -10,14 +10,16 @@
     ../../modules/home/omniwm.nix
   ];
 
-  programs.ghostty.package = pkgs.ghostty-bin;
+  programs.ghostty = {
+    enable = true;
+    package = pkgs.ghostty-bin;
+  };
 
   home = {
     stateVersion = "25.11";
 
     packages = [
       pkgs.discord
-      pkgs.obsidian
       pkgs.zoom-us
     ];
   };

@@ -7,8 +7,6 @@
       enableNushellIntegration = true;
     };
 
-    ghostty.enable = true;
-
     mise = {
       enable = true;
       package = localPackages.mise-bin;

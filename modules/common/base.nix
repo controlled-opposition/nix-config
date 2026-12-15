@@ -20,6 +20,8 @@
       pkgs.curl
       pkgs.hyperfine
       pkgs.socat
+      pkgs.nh
+      pkgs.gh
       inputPackages.tack.tack
       localPackages.agy-bin
     ];
