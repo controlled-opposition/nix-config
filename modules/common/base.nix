@@ -1,4 +1,9 @@
-{ inputPackages, pkgs, ... }:
+{
+  inputPackages,
+  localPackages,
+  pkgs,
+  ...
+}:
 {
   nixpkgs.config.allowUnfree = true;
 
@@ -16,6 +21,7 @@
       pkgs.hyperfine
       pkgs.socat
       inputPackages.tack.tack
+      localPackages.agy-bin
     ];
     variables.EDITOR = "vim";
   };

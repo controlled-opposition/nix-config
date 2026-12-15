@@ -28,6 +28,10 @@ let
     };
   epicVersion = builtins.match ".*/EGLv2/([0-9.]+)%2Bg([0-9a-f]+)/Linux/EpicGamesLauncher-x86_64[.]AppImage" inputs._meta.epic-games-launcher.url;
   allPackages = {
+    agy-bin = mkReleasePackage ../packages/agy-bin/package.nix {
+      x86_64-linux = "agy-linux";
+      aarch64-darwin = "agy-macos";
+    };
     claude-code-bin = mkReleasePackage ../packages/claude-code-bin/package.nix {
       x86_64-linux = "claude-code-linux";
       aarch64-darwin = "claude-code-macos";
