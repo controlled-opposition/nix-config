@@ -16,6 +16,7 @@
     pkgs.antidote
     localPackages.herdr-bin
     localPackages.claude-code-bin
+    localPackages.codex-bin
     localPackages.herdr-app-bin
   ];
 }

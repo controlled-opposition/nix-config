@@ -4,6 +4,8 @@
     "chaotic": "https://flakehub.com/f/chaotic-cx/nyx/*.tar.gz",
     "claude-code-linux": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/linux-x64/claude",
     "claude-code-macos": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{version}/darwin-arm64/claude",
+    "codex-linux": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "codex-macos": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-aarch64-apple-darwin.tar.gz",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
     "egl-umu": "github:Open-Wine-Components/egl-umu",
     "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage",
@@ -61,6 +63,22 @@
     "unpack": "file",
     "tag": "2.1.346",
     "version": "2.1.346"
+  },
+  "codex-linux": {
+    "type": "fixed",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "sha256-VyPFHHFTLtSxT4QqE3ixZi7IkxZGE/Y5qmGmvbEySOk=",
+    "unpack": "file",
+    "tag": "rust-v0.177.4",
+    "version": "0.177.4"
+  },
+  "codex-macos": {
+    "type": "fixed",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz",
+    "sha256": "sha256-O96HlpJKJrp6QkrKdsc5Y0utSVUX1gW3EtvwocVlwyw=",
+    "unpack": "file",
+    "tag": "rust-v0.177.4",
+    "version": "0.177.4"
   },
   "determinate": {
     "type": "tarball",

@@ -32,6 +32,10 @@ let
       x86_64-linux = "claude-code-linux";
       aarch64-darwin = "claude-code-macos";
     };
+    codex-bin = mkReleasePackage ../packages/codex-bin/package.nix {
+      x86_64-linux = "codex-linux";
+      aarch64-darwin = "codex-macos";
+    };
     epic-games-launcher = pkgs.callPackage ../packages/epic-games-launcher/package.nix {
       release = {
         version =
