@@ -1,12 +1,26 @@
 { localPackages, pkgs, ... }:
 {
   imports = [
-    ../modules/common/fonts.nix
-    ../modules/darwin/base.nix
-    ../modules/darwin/shell.nix
-    ../modules/darwin/tailscale.nix
-    ../modules/darwin/homebrew.nix
-    ../modules/darwin/users/everick.nix
+    ../../modules/common/fonts.nix
+    ../../modules/darwin/base.nix
+    ../../modules/darwin/shell.nix
+    ../../modules/darwin/tailscale.nix
+    ../../modules/darwin/homebrew.nix
+  ];
+
+  users = {
+    users.everick = {
+      home = "/Users/everick";
+      uid = 501;
+      shell = pkgs.bashInteractive;
+    };
+    knownUsers = [ "everick" ];
+  };
+
+  system.primaryUser = "everick";
+
+  home-manager.users.everick.imports = [
+    ./home.nix
   ];
 
   nixpkgs.hostPlatform.system = "aarch64-darwin";

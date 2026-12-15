@@ -36,8 +36,11 @@ pkgs.writeText "strictix-schemas.toml" ''
 
   [schemas]
   "hosts/citrus" = "${nixos}"
-  "hosts/rubus.nix" = "${nixos}"
-  "hosts/malus.nix" = "${darwin}"
+  "hosts/citrus/home.nix" = "${home}"
+  "hosts/rubus" = "${nixos}"
+  "hosts/rubus/home.nix" = "${home}"
+  "hosts/malus" = "${darwin}"
+  "hosts/malus/home.nix" = "${home}"
   "modules/common" = "${common}"
   "modules/nixos" = "${nixos}"
   "modules/darwin" = "${darwin}"

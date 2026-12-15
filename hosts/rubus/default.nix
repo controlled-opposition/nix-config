@@ -1,9 +1,14 @@
 { pkgs, ... }:
 {
   imports = [
-    ../modules/nixos/base.nix
-    ../modules/nixos/wsl.nix
-    ../modules/nixos/users/weasel.nix
+    ../../modules/nixos/base.nix
+    ../../modules/nixos/wsl.nix
+  ];
+
+  wsl.defaultUser = "weasel";
+
+  home-manager.users.weasel.imports = [
+    ./home.nix
   ];
 
   networking.hostName = "rubus";

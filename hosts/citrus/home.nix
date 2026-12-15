@@ -1,9 +1,9 @@
 { inputPackages, pkgs, ... }:
 {
   imports = [
-    ../base.nix
-    ../emacs.nix
-    ../wallpaper.nix
+    ../../modules/home/base.nix
+    ../../modules/home/emacs.nix
+    ../../modules/home/wallpaper.nix
   ];
 
   home = {

@@ -36,13 +36,13 @@
         rubus = lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = specialArgsFor "x86_64-linux";
-          modules = [ ./hosts/rubus.nix ];
+          modules = [ ./hosts/rubus ];
         };
       };
       darwinConfigurations.malus = inputs.nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
         specialArgs = specialArgsFor "aarch64-darwin";
-        modules = [ ./hosts/malus.nix ];
+        modules = [ ./hosts/malus ];
       };
       formatterFor = ps: import ./nix/formatter.nix ps;
     in

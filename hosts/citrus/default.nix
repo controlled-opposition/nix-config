@@ -13,8 +13,36 @@
     ../../modules/nixos/desktop-kde.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/flatpak.nix
-    ../../modules/nixos/users/rick.nix
     ./hardware.nix
+  ];
+
+  users.users.rick = {
+    isNormalUser = true;
+    description = "rick";
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
+    shell = pkgs.bashInteractive;
+  };
+
+  security.sudo = {
+    enable = true;
+    extraRules = [
+      {
+        users = [ "rick" ];
+        commands = [
+          {
+            command = "ALL";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+      }
+    ];
+  };
+
+  home-manager.users.rick.imports = [
+    ./home.nix
   ];
 
   networking = {

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
-    ../base.nix
+    ../../modules/home/base.nix
   ];
 
   home = {

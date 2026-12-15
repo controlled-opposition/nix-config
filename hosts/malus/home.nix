@@ -1,9 +1,9 @@
 { pkgs, ... }:
 {
   imports = [
-    ../base.nix
-    ../emacs.nix
-    ../omniwm.nix
+    ../../modules/home/base.nix
+    ../../modules/home/emacs.nix
+    ../../modules/home/omniwm.nix
   ];
 
   programs.ghostty.package = pkgs.ghostty-bin;
