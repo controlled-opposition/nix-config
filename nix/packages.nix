@@ -67,6 +67,13 @@ let
       x86_64-linux = "pi-linux";
       aarch64-darwin = "pi-macos";
     };
+    t3code-nightly-bin = pkgs.callPackage ../packages/t3code-nightly-bin/package.nix {
+      release = release {
+        x86_64-linux = "t3code-nightly-linux";
+        aarch64-darwin = "t3code-nightly-macos";
+      };
+      inherit (inputs._meta.t3code-nightly-linux) tag;
+    };
   };
   updatePackages = pkgs.writeShellApplication {
     name = "update-packages";

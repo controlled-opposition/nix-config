@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ localPackages, pkgs, ... }:
 {
   imports = [
     ../modules/common/fonts.nix
@@ -34,6 +34,7 @@
   environment.systemPackages = [
     pkgs.nh
     pkgs.gh
+    localPackages.t3code-nightly-bin
   ];
 
   system.stateVersion = 6;

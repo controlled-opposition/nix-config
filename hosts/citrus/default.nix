@@ -1,4 +1,9 @@
-{ inputPackages, pkgs, ... }:
+{
+  inputPackages,
+  localPackages,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ../../modules/common/fonts.nix
@@ -40,7 +45,7 @@
   environment.systemPackages = [
     pkgs.nh
     pkgs.gh
-    pkgs.t3code
+    localPackages.t3code-nightly-bin
     pkgs.wl-clipboard
     pkgs.unrar
     inputPackages.quadra.quadra

@@ -32,6 +32,8 @@
     "pi-macos": "https://github.com/earendil-works/pi/releases/download/{tag}/pi-darwin-arm64.tar.gz",
     "quadra": "github:quadrahq/quadra",
     "strictix": "github:y0usaf/strictix",
+    "t3code-nightly-linux": "https://github.com/pingdotgg/t3code/releases/download/{tag}/T3-Code-Nightly-x86_64.AppImage",
+    "t3code-nightly-macos": "https://github.com/pingdotgg/t3code/releases/download/{tag}/T3-Code-{version}-nightly.{date}.{build}-arm64.zip",
     "tack": "github:manic-systems/tack/v2.0.0"
   },
   "bootvine": {
@@ -297,6 +299,22 @@
     "narHash": "sha256-JiT23HgE9sDfOjl3Dihib7aPGNSHWs8DrtflbCewWVw=",
     "lastModified": 1796972563,
     "public": true
+  },
+  "t3code-nightly-linux": {
+    "type": "fixed",
+    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6235/T3-Code-Nightly-x86_64.AppImage",
+    "sha256": "sha256-aRhWI7dEofuvLPKPYrZlqRJ2U5MrJX9kwEf3JLX1e3U=",
+    "unpack": "file",
+    "tag": "v0.1.17-nightly.20261214.6235",
+    "version": "0.1.17"
+  },
+  "t3code-nightly-macos": {
+    "type": "fixed",
+    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6235/T3-Code-0.1.17-nightly.20261214.6235-arm64.zip",
+    "sha256": "sha256-mwdhbJJLKMoT3ggCNselrI8K98/eeGhv54sxm6Lo0dg=",
+    "unpack": "file",
+    "tag": "v0.1.17-nightly.20261214.6235",
+    "version": "0.1.17"
   },
   "tack": {
     "type": "github",
