@@ -21,13 +21,16 @@ let
         inherit version;
         sources = lib.mapAttrs (_: name: inputs.${name}) pins;
       };
+  mkReleasePackage =
+    path: pins:
+    pkgs.callPackage path {
+      release = release pins;
+    };
   epicVersion = builtins.match ".*/EGLv2/([0-9.]+)%2Bg([0-9a-f]+)/Linux/EpicGamesLauncher-x86_64[.]AppImage" inputs._meta.epic-games-launcher.url;
   allPackages = {
-    claude-code-bin = pkgs.callPackage ../packages/claude-code-bin/package.nix {
-      release = release {
-        x86_64-linux = "claude-code-linux";
-        aarch64-darwin = "claude-code-macos";
-      };
+    claude-code-bin = mkReleasePackage ../packages/claude-code-bin/package.nix {
+      x86_64-linux = "claude-code-linux";
+      aarch64-darwin = "claude-code-macos";
     };
     epic-games-launcher = pkgs.callPackage ../packages/epic-games-launcher/package.nix {
       release = {
@@ -41,32 +44,24 @@ let
       eglUmu = inputs.egl-umu;
       inherit tack;
     };
-    herdr-app-bin = pkgs.callPackage ../packages/herdr-app-bin/package.nix {
-      release = release {
-        x86_64-linux = "herdr-app-linux";
-        aarch64-darwin = "herdr-app-macos";
-      };
+    herdr-app-bin = mkReleasePackage ../packages/herdr-app-bin/package.nix {
+      x86_64-linux = "herdr-app-linux";
+      aarch64-darwin = "herdr-app-macos";
     };
-    herdr-bin = pkgs.callPackage ../packages/herdr-bin/package.nix {
-      release = release {
-        x86_64-linux = "herdr-linux";
-        aarch64-darwin = "herdr-macos";
-      };
+    herdr-bin = mkReleasePackage ../packages/herdr-bin/package.nix {
+      x86_64-linux = "herdr-linux";
+      aarch64-darwin = "herdr-macos";
     };
-    mise-bin = pkgs.callPackage ../packages/mise-bin/package.nix {
-      release = release {
-        x86_64-linux = "mise-linux";
-        aarch64-darwin = "mise-macos";
-      };
+    mise-bin = mkReleasePackage ../packages/mise-bin/package.nix {
+      x86_64-linux = "mise-linux";
+      aarch64-darwin = "mise-macos";
     };
     omniwm-bin = pkgs.callPackage ../packages/omniwm-bin/package.nix {
       release = release { aarch64-darwin = "omniwm-macos"; };
     };
-    pi-bin = pkgs.callPackage ../packages/pi-bin/package.nix {
-      release = release {
-        x86_64-linux = "pi-linux";
-        aarch64-darwin = "pi-macos";
-      };
+    pi-bin = mkReleasePackage ../packages/pi-bin/package.nix {
+      x86_64-linux = "pi-linux";
+      aarch64-darwin = "pi-macos";
     };
   };
   updatePackages = pkgs.writeShellApplication {
