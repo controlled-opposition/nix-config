@@ -10,7 +10,9 @@
     ../../modules/common/fonts.nix
     ../../modules/common/home-manager.nix
     ../../modules/nixos/base.nix
-    ../../modules/nixos/shell.nix
+    ../../modules/nixos/bash.nix
+    ../../modules/nixos/zsh.nix
+    ../../modules/nixos/flyline.nix
     ../../modules/nixos/tailscale.nix
     ../../modules/nixos/desktop-kde.nix
     ../../modules/nixos/gaming.nix

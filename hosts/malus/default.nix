@@ -5,7 +5,8 @@
     ../../modules/common/fonts.nix
     ../../modules/common/home-manager.nix
     ../../modules/darwin/base.nix
-    ../../modules/darwin/shell.nix
+    ../../modules/darwin/bash.nix
+    ../../modules/darwin/zsh.nix
     ../../modules/darwin/tailscale.nix
     ../../modules/darwin/homebrew.nix
   ];

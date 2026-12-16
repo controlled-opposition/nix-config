@@ -2,7 +2,10 @@
 {
   imports = [
     ../../modules/home/base.nix
-    ../../modules/home/shell.nix
+    ../../modules/home/direnv.nix
+    ../../modules/home/mise.nix
+    ../../modules/home/starship.nix
+    ../../modules/home/zoxide.nix
     ../../modules/home/vcs.nix
     ../../modules/home/dev-tools.nix
     ../../modules/home/pi.nix
