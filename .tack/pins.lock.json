@@ -10,7 +10,7 @@
     "codex-macos": "https://github.com/openai/codex/releases/download/rust-v{version}/codex-package-aarch64-apple-darwin.tar.gz",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
     "egl-umu": "github:Open-Wine-Components/egl-umu",
-    "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.135.0%2Bg3516e57/Linux/EpicGamesLauncher-x86_64.AppImage",
+    "epic-games-launcher": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.136.1%2Bg832208c/Linux/EpicGamesLauncher-x86_64.AppImage",
     "flyline": "github:HalFrgrd/flyline",
     "helium-flake": "github:amaanq/helium-flake",
     "herdr-app-linux": "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz",
@@ -58,9 +58,9 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "881affcbedd3b699a7481d362bed8e9892d1e52b",
-    "narHash": "sha256-iraIbTBhQwGz8vd/481FAWOk9vQEPzT1FtXSfSA/XkA=",
-    "lastModified": 1797273593
+    "rev": "cb158094c05e1846400d09d0ed976cf336b701e1",
+    "narHash": "sha256-bVc+0Z+2//wtAnjTcXc8jplTV2AVfvBizi5+cIF7/8s=",
+    "lastModified": 1797361023
   },
   "chaotic": {
     "type": "tarball",
@@ -70,35 +70,35 @@
   },
   "claude-code-linux": {
     "type": "fixed",
-    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.347/linux-x64/claude",
-    "sha256": "sha256-Tk7qmUym62hKwWG4l+GHGqKG2QC1fNegqBPJbNw5T7k=",
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.348/linux-x64/claude",
+    "sha256": "sha256-S52RxDn+YTZ9BseXqJSlmDi4K4s4FCVmA2HPBM/MUlc=",
     "unpack": "file",
-    "tag": "2.1.347",
-    "version": "2.1.347"
+    "tag": "2.1.348",
+    "version": "2.1.348"
   },
   "claude-code-macos": {
     "type": "fixed",
-    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.347/darwin-arm64/claude",
-    "sha256": "sha256-Xcnaxd7eUmuMn8e4zO68PItzHwv3BbpZtWmJdBKJTlc=",
+    "url": "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.348/darwin-arm64/claude",
+    "sha256": "sha256-qV2x54xryMhVT1uI89uIdrCZD2CUe/w5S/1qqyN97fw=",
     "unpack": "file",
-    "tag": "2.1.347",
-    "version": "2.1.347"
+    "tag": "2.1.348",
+    "version": "2.1.348"
   },
   "codex-linux": {
     "type": "fixed",
-    "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz",
-    "sha256": "sha256-VyPFHHFTLtSxT4QqE3ixZi7IkxZGE/Y5qmGmvbEySOk=",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "sha256-STYm1hi6SGyTItJz9HXSirVdRTAcSCfxSLcCo5N3qE0=",
     "unpack": "file",
-    "tag": "rust-v0.177.4",
-    "version": "0.177.4"
+    "tag": "rust-v0.178.0",
+    "version": "0.178.0"
   },
   "codex-macos": {
     "type": "fixed",
-    "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz",
-    "sha256": "sha256-O96HlpJKJrp6QkrKdsc5Y0utSVUX1gW3EtvwocVlwyw=",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-aarch64-apple-darwin.tar.gz",
+    "sha256": "sha256-oDlSBiTukFEXPBHYjEajYj2IIOFzFRdlhlc7LTtlH4o=",
     "unpack": "file",
-    "tag": "rust-v0.177.4",
-    "version": "0.177.4"
+    "tag": "rust-v0.178.0",
+    "version": "0.178.0"
   },
   "determinate": {
     "type": "tarball",
@@ -110,28 +110,28 @@
     "type": "github",
     "owner": "Open-Wine-Components",
     "repo": "egl-umu",
-    "rev": "98a8fba298911915b7e98cb45018c41d1836603e",
-    "narHash": "sha256-B/ychBf7JQfCv9pcCG1rg9kU17IOKPH7TpaREGF6gO0=",
-    "lastModified": 1796279778,
+    "rev": "e0c516384c4a2f929ecfe5f3496f7d0926522178",
+    "narHash": "sha256-kspFyHQUeUfGuYjtYaQZjQB4E+CxqhJcH/nqgkgqxtk=",
+    "lastModified": 1797327870,
     "archive": {
-      "hash": "sha256-ibAB2w3oyjxnWzfxoy5m+tey2T2nY4o4FuhdvllQMmQ=",
-      "outHash": "sha256-fW4O2Z8DHldv2YAbuULi14HAQiealk07KBvLn1Fvt0Q="
+      "hash": "sha256-KMOYAArhqh9L5Z8p6dBpeeB+JrLJsilZNLFpEgSUzc0=",
+      "outHash": "sha256-0O2lYJbi3cPkU9uVpjaU4cxaaY/X0oL3mAQr/Ttf8xQ="
     },
     "public": true
   },
   "epic-games-launcher": {
     "type": "fixed",
-    "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.135.0%2Bg3516e57/Linux/EpicGamesLauncher-x86_64.AppImage",
-    "sha256": "sha256-OZFVu6lagjwkVp61XESEEWo7RN66c5X6wNijNaN2eRQ=",
+    "url": "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.136.1%2Bg832208c/Linux/EpicGamesLauncher-x86_64.AppImage",
+    "sha256": "sha256-uojeRgLTjtApDHfcdUdwi1hTpXTvWwEoKw6IWfEJqmA=",
     "unpack": "file"
   },
   "flyline": {
     "type": "github",
     "owner": "HalFrgrd",
     "repo": "flyline",
-    "rev": "c6e1cb29e56068c9c6aef744f00dbcb801943615",
-    "narHash": "sha256-86X95Onw7kF2pow/j35us0fyO0feBd8HrfcyKqg0vb4=",
-    "lastModified": 1797071028,
+    "rev": "90a3c55e300b2123dcbab612c575b6819eb0f746",
+    "narHash": "sha256-sPrdT6Hp74QJVawpis+VTLHdg/Ni7IDPoFcYScb20dM=",
+    "lastModified": 1797360131,
     "public": true
   },
   "helium-flake": {
@@ -177,20 +177,20 @@
   },
   "home-manager": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7695+rev-e07373d2912055ee814b53067971ab098ac153d6/01a26dc8-2f5b-7281-8b11-f7972f6c669b/source.tar.gz?rev=e07373d2912055ee814b53067971ab098ac153d6&revCount=7695",
-    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
-    "lastModified": 1797138167
+    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7700+rev-14c7e02fed7854dc7b5deb2c146e0baa529cbc77/01a27bb9-d79c-7dc0-825d-74bb2ddd9a4e/source.tar.gz?rev=14c7e02fed7854dc7b5deb2c146e0baa529cbc77&revCount=7700",
+    "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
+    "lastModified": 1797372108
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "0a2d49b7b578ac0f238d98288c42d37ea1fa4f17",
-    "narHash": "sha256-wAARtyGFwceSaBY6uJOpz+adAL6iyPPbShyjiwuHXbs=",
-    "lastModified": 1797313029,
+    "rev": "92cd67acf9e6078255bc3e634ed002cfb1ad0ffd",
+    "narHash": "sha256-en4YS4kwtUD9hFFspP7VwChZ49S2TReI0Wvo4Uu+S58=",
+    "lastModified": 1797391295,
     "archive": {
-      "hash": "sha256-0c7MMvHD0HiSrDEU3v3sJYEW7UI8sKg9+mLqgjwsUm4=",
-      "outHash": "sha256-khGBoMi7cowjB+dPKAbF3auFmhKnbzgK0k2oz4OE5Jo="
+      "hash": "sha256-LspJ3ZG0QV4t7suazgiRRQf3z5CfSNegVKB2JPOpDmE=",
+      "outHash": "sha256-GL7fJgPPmAk0aMsjMpSL1SrmU3T7jnqFBNcrf535/K4="
     },
     "public": true
   },
@@ -198,12 +198,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "0a2dbd1c4102849b5efab3a6b486bbd6082360e1",
-    "narHash": "sha256-kY/rRrTZMUk8gnztDBp0QcvE9tOfs5+jml3L/rhyJtI=",
-    "lastModified": 1797311286,
+    "rev": "8064eecea4d078c3e04ae7926f43e4f279f60c86",
+    "narHash": "sha256-H2LGxXUIfZQVJmkM5qOd4NI7JTjoLy6x+Luas/4VeXw=",
+    "lastModified": 1797389035,
     "archive": {
-      "hash": "sha256-MCIVb0B/cPllEpagIJ1YAzPKX8rOe5bF1fnWsH13PwE=",
-      "outHash": "sha256-/g3KcjRXeooaTaLCzB4p9MgBKALjJnETmnPacbf9PN8="
+      "hash": "sha256-tJ34hWC1zY1A8qvWyUsKRA04BP9VOmWlOBUh4/8sdAQ=",
+      "outHash": "sha256-c3gNy3FUfU62ysei2yfW9o9NxoAmPnLR7TVoCW/V08E="
     },
     "public": true
   },
@@ -217,19 +217,19 @@
   },
   "mise-linux": {
     "type": "fixed",
-    "url": "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-x64-musl.tar.gz",
-    "sha256": "sha256-od2U2sa7bLm0vQQLFbllS9HI68c0DmVRVoQAPjm5LC0=",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.9/mise-v2026.12.9-linux-x64-musl.tar.gz",
+    "sha256": "sha256-Hs8p2z6dly5LSohxApwYDHxTtnTXa8L4qieWHQWVWbA=",
     "unpack": "file",
-    "tag": "v2026.12.8",
-    "version": "2026.12.8"
+    "tag": "v2026.12.9",
+    "version": "2026.12.9"
   },
   "mise-macos": {
     "type": "fixed",
-    "url": "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-macos-arm64.tar.gz",
-    "sha256": "sha256-T2x/ev2/UobPOnxTs2vjgBK5+ECUYRoktA/CToOrYXs=",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.9/mise-v2026.12.9-macos-arm64.tar.gz",
+    "sha256": "sha256-4KMScUOFCMLeD6IxjuEAXMDw7O/SvgKylP0Y2PHpmYY=",
     "unpack": "file",
-    "tag": "v2026.12.8",
-    "version": "2026.12.8"
+    "tag": "v2026.12.9",
+    "version": "2026.12.9"
   },
   "nix-darwin": {
     "type": "tarball",
@@ -255,9 +255,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "34433c435e5612dd8f1fdf1479cd8050950b4714",
-    "narHash": "sha256-RsXfeHvnVUZ9XQQvyZPno2/OpIA8uoZCo6k/rZ9YEd0=",
-    "lastModified": 1797282968,
+    "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
+    "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
+    "lastModified": 1797338853,
     "public": true
   },
   "nixos-wsl": {
@@ -271,10 +271,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
-    "lastModified": 1796840808
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.zst?lastModified=1797189117&rev=39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+    "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+    "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
+    "lastModified": 1797189117
   },
   "omniwm-macos": {
     "type": "fixed",
@@ -304,34 +304,34 @@
     "type": "github",
     "owner": "quadrahq",
     "repo": "quadra",
-    "rev": "b115803366d7ddb9d1789d3cf80b883796d1230f",
-    "narHash": "sha256-IyXMxHwwAMEvF8u52WOJK9kOSshSNllzgdCT+gREEO8=",
-    "lastModified": 1797040099,
+    "rev": "51ab9caafef2519d673ee219fee4695107644e31",
+    "narHash": "sha256-pYFO9hiFwkT++5zvITBxSzk+wJZ78X8xYzbFrlR61ZM=",
+    "lastModified": 1797342177,
     "public": true
   },
   "strictix": {
     "type": "github",
     "owner": "y0usaf",
     "repo": "strictix",
-    "rev": "e5b6d76cb99a3d8535057deee6ab7827cba7f4ed",
-    "narHash": "sha256-JiT23HgE9sDfOjl3Dihib7aPGNSHWs8DrtflbCewWVw=",
-    "lastModified": 1796972563,
+    "rev": "ab072dcbdc39f8c81df41c3c2acb280003a6d8eb",
+    "narHash": "sha256-Gg/KPqpepIgB/RprHRS4ZYh00opIA+lnBM5/dFJZAlA=",
+    "lastModified": 1797386397,
     "public": true
   },
   "t3code-nightly-linux": {
     "type": "fixed",
-    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261215.6253/T3-Code-Nightly-x86_64.AppImage",
-    "sha256": "sha256-3K9qJnYeKtRmrSosfBtO0m6B5G2xVgPRyTioOOGlYOg=",
+    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261216.6303/T3-Code-Nightly-x86_64.AppImage",
+    "sha256": "sha256-M+/rylFD2VdSIxEmcNWl072edSAN1fQBKX1OnR4eyDk=",
     "unpack": "file",
-    "tag": "v0.1.17-nightly.20261215.6253",
+    "tag": "v0.1.17-nightly.20261216.6303",
     "version": "0.1.17"
   },
   "t3code-nightly-macos": {
     "type": "fixed",
-    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261215.6253/T3-Code-0.1.17-nightly.20261215.6253-arm64.zip",
-    "sha256": "sha256-Y9IiIW4gVxYABX9CjydGdQBGstqxBMKLeekK6CTUGBw=",
+    "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261216.6303/T3-Code-0.1.17-nightly.20261216.6303-arm64.zip",
+    "sha256": "sha256-r9gctjHeIFZsV+ipv27k64F9OV+NxmNVjbMYex8sgJ8=",
     "unpack": "file",
-    "tag": "v0.1.17-nightly.20261215.6253",
+    "tag": "v0.1.17-nightly.20261216.6303",
     "version": "0.1.17"
   },
   "tack": {
