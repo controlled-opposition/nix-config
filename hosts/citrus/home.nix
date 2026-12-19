@@ -10,6 +10,7 @@
     ../../modules/home/dev-tools.nix
     ../../modules/home/pi.nix
     ../../modules/home/wallpaper.nix
+    ../../modules/home/nushell.nix
   ];
 
   programs.ghostty.enable = true;

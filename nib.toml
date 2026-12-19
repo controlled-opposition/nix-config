@@ -1,5 +1,6 @@
 [lint]
 select = ["all"]
+unsafe-fixes = true
 
 [[lint.overrides]]
 paths = [".tack/default.nix", "hosts/citrus/hardware-configuration.nix"]
