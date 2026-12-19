@@ -1,8 +1,6 @@
 {
-  darwinConfigurations,
   formatter,
   inputPackages,
-  nixosConfigurations,
   pkgs,
   self,
   updatePackages,
@@ -11,23 +9,15 @@
 let
   inherit (pkgs) lib;
   root = ./..;
-  strictix = inputPackages.strictix.default;
-  schemas = import ./schemas.nix { inherit darwinConfigurations nixosConfigurations pkgs; };
+  nib = inputPackages.nib.default;
   generatedFiles = lib.fileset.unions [
     (root + "/.tack/default.nix")
     (root + "/hosts/citrus/hardware-configuration.nix")
   ];
-  nixFiles = lib.fileset.toSource {
-    inherit root;
-    fileset = lib.fileset.difference (lib.fileset.fileFilter (
-      file: file.hasExt "nix"
-    ) root) generatedFiles;
-  };
-  strictixFiles = lib.fileset.toSource {
+  nibFiles = lib.fileset.toSource {
     inherit root;
     fileset = lib.fileset.unions [
-      (root + "/strictix.toml")
-      (root + "/.strictixignore")
+      (root + "/nib.toml")
       (root + "/treefmt.toml")
       (root + "/flake.nix")
       (root + "/.tack/default.nix")
@@ -59,20 +49,9 @@ let
 in
 scriptChecks
 // {
-  nil = mkCheck "nil-diagnostics" [ pkgs.findutils pkgs.nil ] ''
-    cd ${nixFiles}
-    find . -name '*.nix' -print0 | xargs -0 nil diagnostics --deny-warnings --
-  '';
-
-  nixf-diagnose = mkCheck "nixf-diagnose" [ pkgs.findutils pkgs.nixf-diagnose ] ''
-    cd ${nixFiles}
-    find . -name '*.nix' -print0 | xargs -0 nixf-diagnose
-  '';
-
-  strictix = mkCheck "strictix" [ pkgs.findutils strictix ] ''
-    cd ${strictixFiles}
-    cat strictix.toml ${schemas} > "$TMPDIR/strictix.toml"
-    strictix check --config "$TMPDIR/strictix.toml" .
+  nib = mkCheck "nib" [ pkgs.findutils nib ] ''
+    cd ${nibFiles}
+    nib check --config nib.toml .
     stray=$(find . -name '*.md' ! -path './README.md' ! -path './AGENTS.md')
     if [ -n "$stray" ]; then
       printf 'Unexpected Markdown files:\n%s\n' "$stray" >&2

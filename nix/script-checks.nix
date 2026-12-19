@@ -72,7 +72,7 @@ in
   no-suppressions = mkCheck "no-suppressions" [ pkgs.ripgrep ] ''
     cd ${suppressionFiles}
     status=0
-    rg -n '((#|//|/\*)[[:space:]]*(ast-grep-ignore|biome-ignore|noqa\b|ruff:[[:space:]]*noqa|shellcheck[[:space:]]+disable=|nu-lint-ignore|type:[[:space:]]*ignore|ty:[[:space:]]*ignore|strictix:[[:space:]]*disable|strictix[-_:]?ignore)|#[:]tombi\b)' . || status=$?
+    rg -n '((#|//|/\*)[[:space:]]*(ast-grep-ignore|biome-ignore|noqa\b|ruff:[[:space:]]*noqa|shellcheck[[:space:]]+disable=|nu-lint-ignore|type:[[:space:]]*ignore|ty:[[:space:]]*ignore|nib:[[:space:]]*ignore(?:-file)?|deadnix:[[:space:]]*skip)|#[:]tombi\b)' . || status=$?
     test "$status" -eq 1
   '';
 }

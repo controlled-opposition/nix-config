@@ -61,9 +61,6 @@ url = "github:nix-community/NixOS-WSL"
 [inputs.quadra]
 url = "github:quadrahq/quadra"
 
-[inputs.strictix]
-url = "github:y0usaf/strictix"
-
 [inputs.tack]
 url = "github:manic-systems/tack/v2.0.0"
 exclude_follow = ["nixpkgs"]
@@ -103,7 +100,7 @@ url = "https://github.com/pingdotgg/t3code/releases/download/{tag}/T3-Code-{vers
 tag = "v{version}-nightly.{date}.{build}"
 
 [inputs.packages.epic-games-launcher]
-url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.137.0%2Bgee72a20/Linux/EpicGamesLauncher-x86_64.AppImage"
+url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.139.0%2Bg4a988bb/Linux/EpicGamesLauncher-x86_64.AppImage"
 
 [inputs.packages.herdr-app-linux]
 url = "https://releases.herdr.dev/app/{version}/herdr-app-linux-x86_64.tar.gz"
@@ -142,3 +139,6 @@ tag = "v{version}"
 [inputs.packages.pi-macos]
 url = "https://github.com/earendil-works/pi/releases/download/{tag}/pi-darwin-arm64.tar.gz"
 tag = "v{version}"
+
+[inputs.nib]
+url = "github:manic-systems/nib"

@@ -69,7 +69,7 @@
         import ./nix/checks.nix (
           ps
           // {
-            inherit darwinConfigurations nixosConfigurations self;
+            inherit self;
             inherit (packagesFor ps) updatePackages;
             formatter = formatterFor ps;
           }

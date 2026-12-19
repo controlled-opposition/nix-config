@@ -29,14 +29,8 @@ options = [
   "--error-on-warnings",
 ]
 
-[formatter.deadnix]
-command = "deadnix"
-includes = ["*.nix"]
-options = ["--edit"]
-priority = 1
-
-[formatter.statix]
-command = "statix-fix"
+[formatter.nib]
+command = "nib-fix"
 includes = ["*.nix"]
 priority = 1
 
@@ -81,7 +75,6 @@ priority = 2
 [formatter.tombi-format]
 command = "tombi-offline"
 includes = ["*.toml"]
-excludes = ["strictix.toml"]
 options = ["format", "--offline", "--no-cache", "--error-on-warnings"]
 priority = 1
 

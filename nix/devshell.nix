@@ -12,9 +12,7 @@
       pkgs.biome
       pkgs.bun
       localPackages.mise-bin
-      pkgs.nil
-      pkgs.nixd
-      pkgs.nixf-diagnose
+      inputPackages.nib.default
       pkgs.nufmt
       pkgs.nu-lint
       pkgs.ruff
@@ -22,7 +20,6 @@
       pkgs.shfmt
       pkgs.tombi
       pkgs.ty
-      inputPackages.strictix.default
       formatter
     ];
   };

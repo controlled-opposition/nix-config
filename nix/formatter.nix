@@ -1,11 +1,11 @@
-{ pkgs, ... }:
+{ inputPackages, pkgs, ... }:
 let
-  statixFix = pkgs.writeShellApplication {
-    name = "statix-fix";
-    runtimeInputs = [ pkgs.statix ];
+  nibFix = pkgs.writeShellApplication {
+    name = "nib-fix";
+    runtimeInputs = [ inputPackages.nib.default ];
     text = ''
       for file in "$@"; do
-        statix fix "$file"
+        nib check --fix "$file"
       done
     '';
   };
@@ -21,14 +21,13 @@ in
 pkgs.treefmt.withConfig {
   configFile = ../treefmt.toml;
   runtimeInputs = [
+    nibFix
     pkgs.biome
-    pkgs.deadnix
     pkgs.nixfmt
     pkgs.nufmt
     pkgs.ruff
     pkgs.shellcheck
     pkgs.shfmt
-    statixFix
     tombiOffline
   ];
 }
