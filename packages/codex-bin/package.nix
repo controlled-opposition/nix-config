@@ -18,9 +18,9 @@ stdenvNoCC.mkDerivation {
   unpackCmd = ''mkdir source && tar -xf "$curSrc" -C source'';
   dontStrip = true;
 
-  nativeBuildInputs = lib.optional isLinux autoPatchelfHook;
+  nativeBuildInputs = lib.lists.optional isLinux autoPatchelfHook;
 
-  appendRunpaths = lib.optionals isLinux [
+  appendRunpaths = lib.lists.optionals isLinux [
     "$ORIGIN"
     "$ORIGIN/.."
     "$ORIGIN/../lib"
@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation {
 
   dontAutoPatchelf = true;
 
-  postFixup = lib.optionalString isLinux ''
+  postFixup = lib.strings.optionalString isLinux ''
     autoPatchelf -- $out/codex-resources/voice
   '';
 
@@ -45,8 +45,8 @@ stdenvNoCC.mkDerivation {
     description = "Codex CLI prebuilt binary";
     homepage = "https://github.com/openai/codex";
     license = lib.licenses.asl20;
-    platforms = lib.attrNames sources;
-    sourceProvenance = lib.singleton lib.sourceTypes.binaryNativeCode;
+    platforms = lib.attrsets.attrNames sources;
+    sourceProvenance = lib.lists.singleton lib.sourceTypes.binaryNativeCode;
     mainProgram = "codex";
   };
 }

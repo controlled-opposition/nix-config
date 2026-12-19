@@ -38,7 +38,7 @@ in
       systemd-boot = {
         enable = true;
         editor = false;
-        extraInstallCommands = "${lib.getExe signKernel} ${lib.escapeShellArg kernelEfi}";
+        extraInstallCommands = "${lib.meta.getExe signKernel} ${lib.strings.escapeShellArg kernelEfi}";
       };
     };
 
@@ -52,7 +52,7 @@ in
 
   chaotic.cachyos-eac.enable = true;
   specialisation.eac.configuration.boot.kernelPackages =
-    lib.mkForce pkgs.linuxPackages_cachyos-eac-bin;
+    lib.modules.mkForce pkgs.linuxPackages_cachyos-eac-bin;
 
   hardware = {
     graphics = {

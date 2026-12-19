@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation {
 
   installPhase = ''
     runHook preInstall
-    install -Dm755 $src $out/bin/herdr
+    install -Dm755 "$src" "$out/bin/herdr"
     runHook postInstall
   '';
 

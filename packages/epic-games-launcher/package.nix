@@ -18,7 +18,7 @@ let
   inherit (release) version;
   src = release.sources.x86_64-linux;
   contents = appimageTools.extract { inherit pname version src; };
-  eglUmuPath = lib.makeBinPath [
+  eglUmuPath = lib.strings.makeBinPath [
     coreutils
     gnugrep
     gnused
@@ -29,7 +29,7 @@ let
       "--prefix"
       "PATH"
       ":"
-      (lib.makeBinPath [ tack ])
+      (lib.strings.makeBinPath [ tack ])
     ];
   } ./update.nu;
 in
@@ -48,11 +48,11 @@ appimageTools.wrapType2 {
     mv "$out/bin/epic-games-launcher" "$out/libexec/EpicGamesLauncher"
     install -m755 ${eglUmu}/egl-umu "$out/libexec/egl-umu"
     substituteInPlace "$out/libexec/egl-umu" \
-      --replace-fail '#!/bin/bash' '#!${lib.getExe bash}' \
+      --replace-fail '#!/bin/bash' '#!${lib.meta.getExe bash}' \
       --replace-fail 'EGL_UMU_VERSION=1' 'EGL_UMU_VERSION=1
     export PATH="${eglUmuPath}:$PATH"
     : "''${EGL_PROTON_PIN:=GE-Proton}"' \
-      --replace-fail 'for u in /usr/bin/umu-run' 'for u in ${lib.getExe umu-launcher} /usr/bin/umu-run' \
+      --replace-fail 'for u in /usr/bin/umu-run' 'for u in ${lib.meta.getExe umu-launcher} /usr/bin/umu-run' \
       --replace-fail 'case "$launcher" in /usr/bin/EpicGamesLauncher) ;; *) conf_set EGL_LAUNCHER "$launcher" ;; esac' \
         'sync_runtimes "${contents}/usr/bin/EpicGamesLauncher"'
     makeWrapper "$out/libexec/egl-umu" "$out/bin/epic-games-launcher" \

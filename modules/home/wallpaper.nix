@@ -7,9 +7,9 @@ let
   };
 in
 {
-  home.file = lib.mapAttrs' (
+  home.file = lib.attrsets.mapAttrs' (
     file: hash:
-    lib.nameValuePair "Pictures/Wallpapers/wallhaven-${file}" {
+    lib.attrsets.nameValuePair "Pictures/Wallpapers/wallhaven-${file}" {
       source = pkgs.fetchurl {
         url = "https://w.wallhaven.cc/full/${builtins.substring 0 2 file}/wallhaven-${file}";
         inherit hash;

@@ -8,7 +8,7 @@
   tag,
 }:
 let
-  version = lib.removePrefix "v" tag;
+  version = lib.strings.removePrefix "v" tag;
   inherit (release) sources;
   inherit (stdenv.hostPlatform) isLinux system;
   pname = "t3code-nightly-bin";

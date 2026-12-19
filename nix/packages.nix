@@ -11,15 +11,15 @@ let
     pins:
     let
       names = builtins.attrValues pins;
-      versions = lib.unique (map (name: inputs._meta.${name}.version) names);
+      versions = lib.lists.unique (map (name: inputs._meta.${name}.version) names);
       version = builtins.head versions;
     in
     if builtins.length versions != 1 || version == null then
-      throw "Tack pins ${lib.concatStringsSep ", " names} must agree on a release version"
+      throw "Tack pins ${lib.strings.concatStringsSep ", " names} must agree on a release version"
     else
       {
         inherit version;
-        sources = lib.mapAttrs (_: name: inputs.${name}) pins;
+        sources = lib.attrsets.mapAttrs (_: name: inputs.${name}) pins;
       };
   mkReleasePackage =
     path: pins:
@@ -89,6 +89,6 @@ let
   };
 in
 {
-  packages = lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) allPackages;
+  packages = lib.attrsets.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) allPackages;
   inherit updatePackages;
 }

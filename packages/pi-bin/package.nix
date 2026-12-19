@@ -20,9 +20,9 @@ stdenvNoCC.mkDerivation {
 
   dontStrip = true;
 
-  nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
+  nativeBuildInputs = lib.lists.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
 
-  buildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux libxcb;
+  buildInputs = lib.lists.optional stdenvNoCC.hostPlatform.isLinux libxcb;
 
   installPhase = ''
     runHook preInstall
