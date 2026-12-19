@@ -1,6 +1,5 @@
 {
   inputPackages,
-  localPackages,
   pkgs,
   ...
 }:
@@ -71,7 +70,7 @@
   };
 
   environment.systemPackages = [
-    localPackages.t3code-nightly-bin
+    inputPackages.llm-agents.t3code-desktop
     pkgs.wl-clipboard
     pkgs.unrar
     inputPackages.quadra.quadra

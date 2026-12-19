@@ -1,4 +1,4 @@
-{ localPackages, pkgs, ... }:
+{ inputPackages, pkgs, ... }:
 {
   imports = [
     ../../modules/common/base.nix
@@ -33,9 +33,13 @@
     customSettings = {
       auto-optimise-store = true;
       fallback = true;
-      extra-substituters = [ "https://nix-community.cachix.org" ];
+      extra-substituters = [
+        "https://nix-community.cachix.org"
+        "https://cache.numtide.com"
+      ];
       extra-trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       ];
       trusted-users = [ "root" ];
     };
@@ -50,7 +54,7 @@
   };
 
   environment.systemPackages = [
-    localPackages.t3code-nightly-bin
+    inputPackages.llm-agents.t3code-desktop
   ];
 
   system.stateVersion = 6;

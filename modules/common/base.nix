@@ -1,6 +1,5 @@
 {
   inputPackages,
-  localPackages,
   pkgs,
   ...
 }:
@@ -23,7 +22,7 @@
       pkgs.nh
       pkgs.gh
       inputPackages.tack.tack
-      localPackages.agy-bin
+      inputPackages.llm-agents.antigravity-cli
     ];
     variables.EDITOR = "vim";
   };

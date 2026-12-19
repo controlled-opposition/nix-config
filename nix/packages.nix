@@ -28,18 +28,6 @@ let
     };
   epicVersion = builtins.match ".*/EGLv2/([0-9.]+)%2Bg([0-9a-f]+)/Linux/EpicGamesLauncher-x86_64[.]AppImage" inputs._meta.epic-games-launcher.url;
   allPackages = {
-    agy-bin = mkReleasePackage ../packages/agy-bin/package.nix {
-      x86_64-linux = "agy-linux";
-      aarch64-darwin = "agy-macos";
-    };
-    claude-code-bin = mkReleasePackage ../packages/claude-code-bin/package.nix {
-      x86_64-linux = "claude-code-linux";
-      aarch64-darwin = "claude-code-macos";
-    };
-    codex-bin = mkReleasePackage ../packages/codex-bin/package.nix {
-      x86_64-linux = "codex-linux";
-      aarch64-darwin = "codex-macos";
-    };
     epic-games-launcher = pkgs.callPackage ../packages/epic-games-launcher/package.nix {
       release = {
         version =
@@ -52,31 +40,12 @@ let
       eglUmu = inputs.egl-umu;
       inherit tack;
     };
-    herdr-app-bin = mkReleasePackage ../packages/herdr-app-bin/package.nix {
-      x86_64-linux = "herdr-app-linux";
-      aarch64-darwin = "herdr-app-macos";
-    };
-    herdr-bin = mkReleasePackage ../packages/herdr-bin/package.nix {
-      x86_64-linux = "herdr-linux";
-      aarch64-darwin = "herdr-macos";
-    };
     mise-bin = mkReleasePackage ../packages/mise-bin/package.nix {
       x86_64-linux = "mise-linux";
       aarch64-darwin = "mise-macos";
     };
     omniwm-bin = pkgs.callPackage ../packages/omniwm-bin/package.nix {
       release = release { aarch64-darwin = "omniwm-macos"; };
-    };
-    pi-bin = mkReleasePackage ../packages/pi-bin/package.nix {
-      x86_64-linux = "pi-linux";
-      aarch64-darwin = "pi-macos";
-    };
-    t3code-nightly-bin = pkgs.callPackage ../packages/t3code-nightly-bin/package.nix {
-      release = release {
-        x86_64-linux = "t3code-nightly-linux";
-        aarch64-darwin = "t3code-nightly-macos";
-      };
-      inherit (inputs._meta.t3code-nightly-linux) tag;
     };
   };
   updatePackages = pkgs.writeShellApplication {

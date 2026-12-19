@@ -1,4 +1,4 @@
-{ localPackages, pkgs, ... }:
+{ inputPackages, pkgs, ... }:
 {
   home.packages = [
     pkgs.bun
@@ -8,9 +8,9 @@
     pkgs.yazi
     pkgs.antidote
     pkgs.obsidian
-    localPackages.herdr-bin
-    localPackages.claude-code-bin
-    localPackages.codex-bin
-    localPackages.herdr-app-bin
+    inputPackages.llm-agents.herdr
+    inputPackages.llm-agents.claude-code
+    inputPackages.llm-agents.codex
+    inputPackages.llm-agents.herdr-app
   ];
 }

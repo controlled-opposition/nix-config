@@ -1,8 +1,8 @@
-{ localPackages, ... }:
+{ inputPackages, ... }:
 {
   programs.pi-coding-agent = {
     enable = true;
-    package = localPackages.pi-bin;
+    package = inputPackages.llm-agents.pi;
     mutableSettings = true;
     settings = {
       defaultModel = "gpt-6.2-sol";
