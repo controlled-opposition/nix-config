@@ -31,15 +31,15 @@
     "type": "git",
     "url": "https://codeberg.org/wvhulle/bootvine",
     "ref": "HEAD",
-    "rev": "09166b73ebfc16774a007b1cb052362447124d25",
-    "narHash": "sha256-pQjplmbTkZOI948BXyysHcmvk0vsajVfxY+hA+Ewiug=",
-    "lastModified": 1797706716
+    "rev": "c80030d53946f17fa78511da3a09ce7967961b5c",
+    "narHash": "sha256-dGlDIJiJZTvetj0fDOligbjW5ApC0OcQefs9636oXo8=",
+    "lastModified": 1798048366
   },
   "chaotic": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/chaotic-cx/nyx/0.1.9372+rev-3ac349eb6a990a9c09c8a4f720965dae3adb3ad5/01a28fd0-7be0-7eb3-b082-96ff0ab0fc27/source.tar.gz?rev=3ac349eb6a990a9c09c8a4f720965dae3adb3ad5&revCount=9372",
-    "narHash": "sha256-164l0L0jSjRdvtMxjlI5Jq0qDfks9+0XomzH0BXvfEs=",
-    "lastModified": 1797709136
+    "url": "https://api.flakehub.com/f/pinned/chaotic-cx/nyx/0.1.9480+rev-a3134f62acd9f6708f9a5487d7594d54c2088b41/01a2a38e-7178-72e3-a969-d95bc2e9274d/source.tar.gz?rev=a3134f62acd9f6708f9a5487d7594d54c2088b41&revCount=9480",
+    "narHash": "sha256-ZAbVEPVvLiCHKm+W7kPTiTUtxMRjewWVeBSPG7ACayk=",
+    "lastModified": 1798040352
   },
   "determinate": {
     "type": "tarball",
@@ -79,27 +79,27 @@
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "70ed328de3feb2c209d638150d77ede1f112e322",
-    "narHash": "sha256-8vOma/HVzi8mRvEIDxeAXYA4htcblkP/upiNOb0FeYQ=",
-    "lastModified": 1797639871,
+    "rev": "f58b0dc0c9992b3221124fc5216e05e8ca0e420c",
+    "narHash": "sha256-zPakfVd5gYHDEdW4VhDPxrS8ElPaA7fSk5qnPjEyH8A=",
+    "lastModified": 1797855445,
     "public": true
   },
   "home-manager": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7706+rev-3c830b3ed879d0919da958ec9f3e30ab54e736bc/01a28f5f-cbfe-75f2-bb9a-aedeecde3764/source.tar.gz?rev=3c830b3ed879d0919da958ec9f3e30ab54e736bc&revCount=7706",
-    "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
-    "lastModified": 1797701751
+    "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7714+rev-ed41c13dd52700787c21d860c1a916e142d2bd44/01a2a401-7183-7212-b4c1-fd070d94e1a3/source.tar.gz?rev=ed41c13dd52700787c21d860c1a916e142d2bd44&revCount=7714",
+    "narHash": "sha256-2i31FPtlkkKcV4AMkHLDzn9FttfS43mB614vQ1CWMcY=",
+    "lastModified": 1798047889
   },
   "homebrew-cask": {
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "759830b6663d6d7f46322f3da9de6b6488cd8035",
-    "narHash": "sha256-Qq1Lg5B01jVJJnGoRowDFdpR7iBoUyuTmJ1xk4imlME=",
-    "lastModified": 1797709706,
+    "rev": "31a2bba6341d16f014a0eb5db9617e6ebde291df",
+    "narHash": "sha256-50MM3m+Q4VMHcVt/apIpQtiWae8b0lFvTsmZqJXGhos=",
+    "lastModified": 1798045408,
     "archive": {
-      "hash": "sha256-LDnTEfT3+J6Zf6I+Vm/IAF/i1mkEj5xvf1FwFOvDywU=",
-      "outHash": "sha256-zs9McsJU8p6lcFJl6oC4n/2NZxg3TPiGN5J2nVuVf+A="
+      "hash": "sha256-Eh5bIjJqWVGOecJQdGQse4YTdMwoppiekRHOcD/rxnU=",
+      "outHash": "sha256-rBNSj5B+gUS8HkEYvPtCSEuZDaCcmSJ/g9EJbuyVQCk="
     },
     "public": true
   },
@@ -107,12 +107,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "3db91c0eae10b4958a997951f1bff256691e26fc",
-    "narHash": "sha256-VpdqYqcdjQ7zNH4zsM5i2S7Fy4yyZLWSAbpzo//+HhU=",
-    "lastModified": 1797709458,
+    "rev": "0add0bcbcc5e6bd4643a1318a1895a4c5986e8e0",
+    "narHash": "sha256-JfpPEOJyvhO6qZU6XJ6tJj5cF37VXW+pplCQrh/jjvA=",
+    "lastModified": 1798047838,
     "archive": {
-      "hash": "sha256-+PAWdiFPrOs3urma13fcxAG1LbNnNlj+kIBpVviN4NM=",
-      "outHash": "sha256-3IWFN7CcTa6vk6TaHUrGWrBA5IduVyFnvXtgqRwWb3Y="
+      "hash": "sha256-aVOIGVsWvx7ppE3GAWiGzT/u8yrDIDMqiNlaNKI7gDA=",
+      "outHash": "sha256-bAFoCN+HdKj6LAiF21FOIuhVwAsEZ745C+cEhmEdHik="
     },
     "public": true
   },
@@ -128,41 +128,41 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "fcdf705ca04ba4096a2a0a36cdb79703576f8146",
-    "narHash": "sha256-3OqF9mmAnRq5Axac32snrtuyXEvJpY13gKkzcbrlkUc=",
-    "lastModified": 1797708693,
+    "rev": "e5e483bbf77175d7f71e3e656021c6644bd2f774",
+    "narHash": "sha256-rIsZCNtX69UwUtzWCSPoAKdZxHiAnJx0MHiueylEz7o=",
+    "lastModified": 1798005845,
     "public": true
   },
   "mise-linux": {
     "type": "fixed",
-    "url": "https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-x64-musl.tar.gz",
-    "sha256": "sha256-22wu0XUhZBEjlSZO2/F2fO6BtM0cI2RY5m3KhAxh2fc=",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-linux-x64-musl.tar.gz",
+    "sha256": "sha256-h511u2zpP0hFyo/x4JI/iTDzjIC2IsVzjUckx66UaFQ=",
     "unpack": "file",
-    "tag": "v2026.12.13",
-    "version": "2026.12.13"
+    "tag": "v2026.12.15",
+    "version": "2026.12.15"
   },
   "mise-macos": {
     "type": "fixed",
-    "url": "https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-macos-arm64.tar.gz",
-    "sha256": "sha256-KPBHbHtPSIBSfui+2mUlCovtOLPodv2tAfvCVToi61s=",
+    "url": "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-arm64.tar.gz",
+    "sha256": "sha256-+qv5WYCnOUuXbgWcCfldM8wl6i9/iWlQ49gBA7yFIOQ=",
     "unpack": "file",
-    "tag": "v2026.12.13",
-    "version": "2026.12.13"
+    "tag": "v2026.12.15",
+    "version": "2026.12.15"
   },
   "nib": {
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "f125d9b480c4eed05818b0d46ac0b846a9c6dccc",
-    "narHash": "sha256-JscPs5MdNpqWLRn67b/zvvhkRn2b5ndTAkOsg6F0l4c=",
-    "lastModified": 1797540559,
+    "rev": "81ddea653dffb2c2c187206ba8b16512e58865e0",
+    "narHash": "sha256-UHbblqZYRVKjMI+ZXCaznFWn+6w0WcLipYdhZ8DdVag=",
+    "lastModified": 1798019963,
     "public": true
   },
   "nix-darwin": {
     "type": "tarball",
-    "url": "https://api.flakehub.com/f/pinned/nix-darwin/nix-darwin/0.1.2523+rev-1396a335e0dc37fe89054a3ebb8dca21361af30d/01a28f9d-67c7-78e2-8552-cb1d934a8c33/source.tar.gz?rev=1396a335e0dc37fe89054a3ebb8dca21361af30d&revCount=2523",
-    "narHash": "sha256-zSyRea/mnNy15YCqh1lnbk+9x14NIbIjcvKBaXjFzQk=",
-    "lastModified": 1797705788
+    "url": "https://api.flakehub.com/f/pinned/nix-darwin/nix-darwin/0.1.2525+rev-b5cf18e386c429d26c9e53d47b03da68cf2121a0/01a296e9-d2fe-7e30-b026-81f0c12f9671/source.tar.gz?rev=b5cf18e386c429d26c9e53d47b03da68cf2121a0&revCount=2525",
+    "narHash": "sha256-F3Q/AtsAfCZYh64tM68Z9QYr+jjX+nSj7g2GjlFd0eo=",
+    "lastModified": 1797828237
   },
   "nix-flatpak": {
     "type": "tarball",
@@ -191,9 +191,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "NixOS-WSL",
-    "rev": "6a2ea98aec4075b2f2c255c75727f77fee7783ff",
-    "narHash": "sha256-v1KzB3kZJOVwoT+qkSR74HQUAibiY2IwQQ2b5mkOLv0=",
-    "lastModified": 1797096694,
+    "rev": "b0fdca8b1dd85a060ac50b562b50bfc14257b12a",
+    "narHash": "sha256-Q2lhufIeUwQ0gkmn0dGq5lFa8M0N1G5fwSHHD6ZSsww=",
+    "lastModified": 1797872073,
     "public": true
   },
   "nixpkgs": {
@@ -205,11 +205,11 @@
   },
   "omniwm-macos": {
     "type": "fixed",
-    "url": "https://github.com/OmniNull/OmniWM/releases/download/v0.9.5/OmniWM-v0.9.5.zip",
-    "sha256": "sha256-f7HbyJ6BhFk+6u7UY2YZU7uaQ2Gq/Kvq+9B3i5IZJC4=",
+    "url": "https://github.com/OmniNull/OmniWM/releases/download/v0.9.6/OmniWM-v0.9.6.zip",
+    "sha256": "sha256-MW984DNMTd8l9HUG8Xpg4y9SQWYh6cvoYJOHU1LiuyU=",
     "unpack": "file",
-    "tag": "v0.9.5",
-    "version": "0.9.5"
+    "tag": "v0.9.6",
+    "version": "0.9.6"
   },
   "quadra": {
     "type": "github",
@@ -231,18 +231,18 @@
   },
   "tern-linux": {
     "type": "fixed",
-    "url": "https://dl.stencil.so/builds/tern/20261220-103148-02e75c1/Tern-1.0.0-linux-x86_64.tar.gz",
-    "sha256": "sha256-2TnacVwsRalZentFTJZXa5iWHPOJ9MnLTRVA/LqrlEM=",
+    "url": "https://dl.stencil.so/builds/tern/20261223-151650-8055aad/Tern-1.0.3-linux-x86_64.tar.gz",
+    "sha256": "sha256-dzBIZretuffQHTKmGrN5k0pw3ziRYZDDbu/PblOnBJ0=",
     "unpack": "file",
-    "tag": "/d/tern/20261220-103148-02e75c1/Tern-1.0.0-linux-x86_64.tar.gz",
-    "version": "1.0.0"
+    "tag": "/d/tern/20261223-151650-8055aad/Tern-1.0.3-linux-x86_64.tar.gz",
+    "version": "1.0.3"
   },
   "tern-macos": {
     "type": "fixed",
-    "url": "https://dl.stencil.so/builds/tern/20261220-103148-02e75c1/Tern-1.0.0-macos-arm64.zip",
-    "sha256": "sha256-naYc+iGiufxj88HQdkcNFV+9expwKnkzAj5RZ0jqllc=",
+    "url": "https://dl.stencil.so/builds/tern/20261223-151650-8055aad/Tern-1.0.3-macos-arm64.zip",
+    "sha256": "sha256-e+s0STUxgl/w3JrCJEa/gRKz8Q5Kyzyz/gmyM9mJvks=",
     "unpack": "file",
-    "tag": "/d/tern/20261220-103148-02e75c1/Tern-1.0.0-macos-arm64.zip",
-    "version": "1.0.0"
+    "tag": "/d/tern/20261223-151650-8055aad/Tern-1.0.3-macos-arm64.zip",
+    "version": "1.0.3"
   }
 }

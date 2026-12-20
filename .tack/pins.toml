@@ -60,6 +60,7 @@ url = "github:nix-community/NixOS-WSL"
 
 [inputs.quadra]
 url = "github:quadrahq/quadra"
+frozen = "eaed0401a499612e187f643017726e57c006399e"
 
 [inputs.tack]
 url = "github:manic-systems/tack/v2.0.0"
