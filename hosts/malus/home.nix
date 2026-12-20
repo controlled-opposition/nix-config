@@ -10,6 +10,7 @@
     ../../modules/home/dev-tools.nix
     ../../modules/home/pi.nix
     ../../modules/home/omniwm.nix
+    ../../modules/home/tern.nix
   ];
 
   programs.ghostty = {

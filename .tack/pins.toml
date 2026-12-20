@@ -80,6 +80,16 @@ tag = "v{version}"
 url = "https://github.com/OmniNull/OmniWM/releases/download/{tag}/OmniWM-v{version}.zip"
 tag = "v{version}"
 
+[inputs.packages.tern-linux]
+url = "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-linux-x86_64.tar.gz"
+tag = "/d/tern/{date}-{time}-{commit}/Tern-{version}-linux-x86_64.tar.gz"
+tags_from = "https://build.stencil.so/api/products/tern/latest/linux-x86_64?channel=stable"
+
+[inputs.packages.tern-macos]
+url = "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip"
+tag = "/d/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip"
+tags_from = "https://build.stencil.so/api/products/tern/latest/macos-arm64?channel=stable"
+
 [inputs.nib]
 url = "github:manic-systems/nib"
 

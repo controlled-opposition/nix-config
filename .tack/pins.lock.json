@@ -23,7 +23,9 @@
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "omniwm-macos": "https://github.com/OmniNull/OmniWM/releases/download/{tag}/OmniWM-v{version}.zip",
     "quadra": "github:quadrahq/quadra",
-    "tack": "github:manic-systems/tack/v2.0.0"
+    "tack": "github:manic-systems/tack/v2.0.0",
+    "tern-linux": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-linux-x86_64.tar.gz",
+    "tern-macos": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip"
   },
   "bootvine": {
     "type": "git",
@@ -226,5 +228,21 @@
     "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
     "lastModified": 1795730888,
     "public": true
+  },
+  "tern-linux": {
+    "type": "fixed",
+    "url": "https://dl.stencil.so/builds/tern/20261220-103148-02e75c1/Tern-1.0.0-linux-x86_64.tar.gz",
+    "sha256": "sha256-2TnacVwsRalZentFTJZXa5iWHPOJ9MnLTRVA/LqrlEM=",
+    "unpack": "file",
+    "tag": "/d/tern/20261220-103148-02e75c1/Tern-1.0.0-linux-x86_64.tar.gz",
+    "version": "1.0.0"
+  },
+  "tern-macos": {
+    "type": "fixed",
+    "url": "https://dl.stencil.so/builds/tern/20261220-103148-02e75c1/Tern-1.0.0-macos-arm64.zip",
+    "sha256": "sha256-naYc+iGiufxj88HQdkcNFV+9expwKnkzAj5RZ0jqllc=",
+    "unpack": "file",
+    "tag": "/d/tern/20261220-103148-02e75c1/Tern-1.0.0-macos-arm64.zip",
+    "version": "1.0.0"
   }
 }

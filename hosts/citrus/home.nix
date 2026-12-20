@@ -11,6 +11,7 @@
     ../../modules/home/pi.nix
     ../../modules/home/wallpaper.nix
     ../../modules/home/nushell.nix
+    ../../modules/home/tern.nix
   ];
 
   programs.ghostty.enable = true;

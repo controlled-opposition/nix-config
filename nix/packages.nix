@@ -47,6 +47,10 @@ let
     omniwm-bin = pkgs.callPackage ../packages/omniwm-bin/package.nix {
       release = release { aarch64-darwin = "omniwm-macos"; };
     };
+    tern-bin = mkReleasePackage ../packages/tern-bin/package.nix {
+      x86_64-linux = "tern-linux";
+      aarch64-darwin = "tern-macos";
+    };
   };
   updatePackages = pkgs.writeShellApplication {
     name = "update-packages";

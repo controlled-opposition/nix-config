@@ -23,6 +23,7 @@
       pkgs.gh
       inputPackages.tack.tack
       inputPackages.llm-agents.antigravity-cli
+      pkgs.openssl
     ];
     variables.EDITOR = "vim";
   };
