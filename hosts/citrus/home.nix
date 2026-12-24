@@ -1,4 +1,9 @@
-{ inputPackages, pkgs, ... }:
+{
+  inputPackages,
+  localPackages,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ../../modules/home/base.nix
@@ -32,6 +37,7 @@
       pkgs.libtool
       pkgs.google-chrome
       pkgs.unsloth-desktop
+      localPackages.turbo-clicker-bin
     ];
   };
 }

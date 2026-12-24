@@ -91,6 +91,10 @@ url = "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-m
 tag = "/d/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip"
 tags_from = "https://build.stencil.so/api/products/tern/latest/macos-arm64?channel=stable"
 
+[inputs.packages.turbo-clicker-linux]
+url = "https://github.com/heathcliff26/turbo-clicker/releases/download/{tag}/turbo-clicker_linux-amd64.tar.gz"
+tag = "v{version}"
+
 [inputs.nib]
 url = "github:manic-systems/nib"
 

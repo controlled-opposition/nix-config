@@ -25,7 +25,8 @@
     "quadra": "github:quadrahq/quadra",
     "tack": "github:manic-systems/tack/v2.0.0",
     "tern-linux": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-linux-x86_64.tar.gz",
-    "tern-macos": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip"
+    "tern-macos": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip",
+    "turbo-clicker-linux": "https://github.com/heathcliff26/turbo-clicker/releases/download/{tag}/turbo-clicker_linux-amd64.tar.gz"
   },
   "bootvine": {
     "type": "git",
@@ -244,5 +245,13 @@
     "unpack": "file",
     "tag": "/d/tern/20261223-151650-8055aad/Tern-1.0.3-macos-arm64.zip",
     "version": "1.0.3"
+  },
+  "turbo-clicker-linux": {
+    "type": "fixed",
+    "url": "https://github.com/heathcliff26/turbo-clicker/releases/download/v0.6.3/turbo-clicker_linux-amd64.tar.gz",
+    "sha256": "sha256-48XTC9iKn5cjM+dm7LH/KzPLE4lbM/YsshR6rLxWoYQ=",
+    "unpack": "file",
+    "tag": "v0.6.3",
+    "version": "0.6.3"
   }
 }

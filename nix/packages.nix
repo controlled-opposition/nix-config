@@ -51,6 +51,9 @@ let
       x86_64-linux = "tern-linux";
       aarch64-darwin = "tern-macos";
     };
+    turbo-clicker-bin = mkReleasePackage ../packages/turbo-clicker-bin/package.nix {
+      x86_64-linux = "turbo-clicker-linux";
+    };
   };
   updatePackages = pkgs.writeShellApplication {
     name = "update-packages";
