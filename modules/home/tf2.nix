@@ -1,6 +1,35 @@
 {
   programs.tf2 = {
     enable = true;
+    settings = {
+      hud_combattext_batching = true;
+      hud_fastswitch = true;
+      sensitivity = 1.29;
+      tf_hud_target_id_disable_floating_health = true;
+      tf_scoreboard_mouse_mode = 1;
+      tf_simple_disguise_menu = true;
+      tf_use_min_viewmodels = true;
+      viewmodel_fov = 70;
+      zoom_sensitivity_ratio = 0.793471;
+    };
+    hitSound = {
+      enable = true;
+      sound = "default";
+      volume = 1;
+      pitch = {
+        lowDamage = 100;
+        highDamage = 100;
+      };
+    };
+    killSound = {
+      enable = true;
+      sound = "default";
+      volume = 1;
+      pitch = {
+        lowDamage = 100;
+        highDamage = 100;
+      };
+    };
     mastercomfig = {
       enable = true;
       preset = "high";
