@@ -17,6 +17,7 @@
     "nib": "github:manic-systems/nib",
     "nix-darwin": "https://flakehub.com/f/nix-darwin/nix-darwin/0.1.tar.gz",
     "nix-flatpak": "https://flakehub.com/f/gmodena/nix-flatpak/*.tar.gz",
+    "nix-fortress": "git+ssh://git@github.com/controlled-opposition/nix-fortress.git",
     "nix-homebrew": "github:zhaofengli/nix-homebrew",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixos-wsl": "github:nix-community/NixOS-WSL",
@@ -170,6 +171,14 @@
     "url": "https://api.flakehub.com/f/pinned/gmodena/nix-flatpak/0.8.0/01a1264e-700a-7780-af50-c7a07fe185fa/source.tar.gz?rev=f1f045fc8b35ff59f88982c1752d3f3a42ca6a61&revCount=123",
     "narHash": "sha256-OsZ/I7v3ArCrk0XOUvkiU1dFtGtE1qZTHRGjvBXIKUU=",
     "lastModified": 1791644038
+  },
+  "nix-fortress": {
+    "type": "git",
+    "url": "ssh://git@github.com/controlled-opposition/nix-fortress.git",
+    "ref": "HEAD",
+    "rev": "796879c4dabfbfd88feff06428f7b31c59061068",
+    "narHash": "sha256-QGWHE6LViu2apLJm6tVvX93ZbVzA2BFQcUoQlEoT3wU=",
+    "lastModified": 1798151019
   },
   "nix-homebrew": {
     "type": "github",

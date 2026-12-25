@@ -15,6 +15,7 @@
     ../../modules/nixos/tailscale.nix
     ../../modules/nixos/desktop-kde.nix
     ../../modules/nixos/gaming.nix
+    ../../modules/nixos/tf2.nix
     ../../modules/nixos/flatpak.nix
     ./hardware.nix
   ];

@@ -17,6 +17,7 @@
     ../../modules/home/wallpaper.nix
     ../../modules/home/nushell.nix
     ../../modules/home/tern.nix
+    ../../modules/home/tf2.nix
   ];
 
   programs.ghostty.enable = true;
