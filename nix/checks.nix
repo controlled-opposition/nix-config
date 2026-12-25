@@ -17,7 +17,7 @@ let
   nibFiles = lib.fileset.toSource {
     inherit root;
     fileset = lib.fileset.unions [
-      (root + "/nib.toml")
+      (root + "/.nib.toml")
       (root + "/treefmt.toml")
       (root + "/flake.nix")
       (root + "/.tack/default.nix")
@@ -51,7 +51,7 @@ scriptChecks
 // {
   nib = mkCheck "nib" [ pkgs.findutils nib ] ''
     cd ${nibFiles}
-    nib check --config nib.toml .
+    nib check --config .nib.toml .
     stray=$(find . -name '*.md' ! -path './README.md' ! -path './AGENTS.md')
     if [ -n "$stray" ]; then
       printf 'Unexpected Markdown files:\n%s\n' "$stray" >&2
