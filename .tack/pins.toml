@@ -103,4 +103,4 @@ url = "github:numtide/llm-agents.nix"
 exclude_follow = ["nixpkgs"]
 
 [inputs.nix-fortress]
-url = "git+ssh://git@github.com/controlled-opposition/nix-fortress.git"
+url = "github:controlled-opposition/nix-fortress"
