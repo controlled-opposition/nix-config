@@ -176,9 +176,9 @@
     "type": "git",
     "url": "ssh://git@github.com/controlled-opposition/nix-fortress.git",
     "ref": "HEAD",
-    "rev": "796879c4dabfbfd88feff06428f7b31c59061068",
-    "narHash": "sha256-QGWHE6LViu2apLJm6tVvX93ZbVzA2BFQcUoQlEoT3wU=",
-    "lastModified": 1798151019
+    "rev": "b9dfcea20f55cdeef25517278a702ce9f57ae570",
+    "narHash": "sha256-hrCHUezxoUgycK6cu+ENtK/auW+HDD7ngWI+UXV87gQ=",
+    "lastModified": 1798173436
   },
   "nix-homebrew": {
     "type": "github",
