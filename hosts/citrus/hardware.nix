@@ -80,6 +80,11 @@ in
     };
     udev = {
       packages = [
+        (pkgs.writeTextDir "etc/udev/rules.d/60-logimx.rules" ''
+          ACTION=="add", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", TAG+="uaccess", GROUP="input", MODE="0660"
+          ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="*:046D:*", TAG+="uaccess", GROUP="input", MODE="0660"
+          KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput", GROUP="input", MODE="0660"
+        '')
         (pkgs.writeTextDir "etc/udev/rules.d/69-qudelix-5k.rules" ''
           SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0a12", ATTRS{idProduct}=="4007", TAG+="uaccess"
         '')

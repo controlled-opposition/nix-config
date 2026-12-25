@@ -1,6 +1,7 @@
 {
   programs.tf2 = {
     enable = true;
+    hud.name = "darhud";
     settings = {
       hud_combattext_batching = true;
       hud_fastswitch = true;

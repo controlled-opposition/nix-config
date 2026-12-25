@@ -44,6 +44,9 @@ let
       x86_64-linux = "mise-linux";
       aarch64-darwin = "mise-macos";
     };
+    notlogi-bin = mkReleasePackage ../packages/notlogi-bin/package.nix {
+      x86_64-linux = "notlogi-linux";
+    };
     omniwm-bin = pkgs.callPackage ../packages/omniwm-bin/package.nix {
       release = release { aarch64-darwin = "omniwm-macos"; };
     };

@@ -38,6 +38,7 @@
       pkgs.libtool
       pkgs.google-chrome
       pkgs.unsloth-desktop
+      localPackages.notlogi-bin
       localPackages.turbo-clicker-bin
     ];
   };

@@ -77,6 +77,10 @@ tag = "v{version}"
 url = "https://github.com/jdx/mise/releases/download/{tag}/mise-v{version}-macos-arm64.tar.gz"
 tag = "v{version}"
 
+[inputs.packages.notlogi-linux]
+url = "https://github.com/aabdelghani/notlogi/releases/download/{tag}/NotLogi-{version}-x86_64.AppImage"
+tag = "v{version}"
+
 [inputs.packages.omniwm-macos]
 url = "https://github.com/OmniNull/OmniWM/releases/download/{tag}/OmniWM-v{version}.zip"
 tag = "v{version}"
