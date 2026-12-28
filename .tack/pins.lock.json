@@ -97,12 +97,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-cask",
-    "rev": "1a162dbf06daa6bd1a9104a34cc30a250326d95a",
-    "narHash": "sha256-yoWynkHRKpFKrVwm5U6srteh4ZrnUnHpQ7mVRoTX8g8=",
-    "lastModified": 1798411908,
+    "rev": "442b0d3c3d731d14ab05f199357b0b2f47760db9",
+    "narHash": "sha256-X0GOVOQnoxqt6NoZl7iDTzna49dmULYNgsRJS68p/ks=",
+    "lastModified": 1798426547,
     "archive": {
-      "hash": "sha256-RpRVrAYG8mWrbRE6Vn48TrQZuJkJyn0LwiQI8o5Ad+Y=",
-      "outHash": "sha256-S59q0/zqvkUWyFTRQDmZuksPAgnVRyBlLjs9EJCiNQw="
+      "hash": "sha256-1ukErHCRYHpuQHnk11pfHBdUfxds1GBj6/UBC0ZcwGI=",
+      "outHash": "sha256-Ay8RjN7qKcO5Yhnu3M8qVXKpRqL6ZnfOLVfiGnIyqZQ="
     },
     "public": true
   },
@@ -110,12 +110,12 @@
     "type": "github",
     "owner": "homebrew",
     "repo": "homebrew-core",
-    "rev": "fe2d142bba28e0b7a09065386707eb8db4fc5f68",
-    "narHash": "sha256-P7yk/u/HSsRYOJs5UyVBIjxjQvuiS1KUTgu/Eq7dcqw=",
-    "lastModified": 1798414355,
+    "rev": "5104f87823e411f693907dd9c0f8c941db2284fb",
+    "narHash": "sha256-J/Ax1B02Zl1PITZLWk8M5eJL4yPUKVYO6ZQms1U4p44=",
+    "lastModified": 1798433763,
     "archive": {
-      "hash": "sha256-Y5LHakogVB651kfuUz+LTb4VUSjQcY36xMQq5WQ54AE=",
-      "outHash": "sha256-Vp7lQ67JmQrKs4cRQPDgy7IgBOwfj/03LoLGBnG7fX0="
+      "hash": "sha256-EKYycAjMPxWDUGB82LBZogajS7u25eU6htpMVyu7f20=",
+      "outHash": "sha256-lfY2u0NZnV860M2lzjdVm96YNY69zx74qKEWhJR0tkU="
     },
     "public": true
   },
@@ -131,9 +131,9 @@
     "type": "github",
     "owner": "numtide",
     "repo": "llm-agents.nix",
-    "rev": "5861e261b474e9aa8524d0c886a1c36298d5f30c",
-    "narHash": "sha256-DMB+AnX/O8uLGR5rk3q6Tu/sxWj0xZSmaSkc8xBk7NQ=",
-    "lastModified": 1798416362,
+    "rev": "9380e09375d8979d0f10c3f59be29fc4bc6ce946",
+    "narHash": "sha256-J2tTnOhIxEk021mAranxNY6mC247Y0NgMwEJjRXYt94=",
+    "lastModified": 1798431584,
     "public": true
   },
   "mise-linux": {
@@ -235,9 +235,9 @@
     "type": "github",
     "owner": "quadrahq",
     "repo": "quadra",
-    "rev": "eaed0401a499612e187f643017726e57c006399e",
-    "narHash": "sha256-Sb9Yij6qocDx0DOGAWuyEdDW0uW/dfbwSRTX1PGRA5A=",
-    "lastModified": 1797689996,
+    "rev": "6b661b47a17aa27c038952e4d0eb186cb81abf8b",
+    "narHash": "sha256-hYgtLURGfTKaS1wxhYiebVI4WG6C58OL7ET7l07jQLY=",
+    "lastModified": 1797898961,
     "public": true
   },
   "tack": {
@@ -251,19 +251,19 @@
   },
   "tern-linux": {
     "type": "fixed",
-    "url": "https://dl.stencil.so/builds/tern/20261227-063741-84aa050/Tern-1.0.5-linux-x86_64.tar.gz",
-    "sha256": "sha256-zBrw+cvUHt/EuBSereYA0ppk0WxKFvBOwCDF0vp1Kqg=",
+    "url": "https://dl.stencil.so/builds/tern/20261228-030442-d6485d8/Tern-1.0.6-linux-x86_64.tar.gz",
+    "sha256": "sha256-f8yho0RAT8ktccT6MmWPC/2yqGMHGTrukiwvLpYdKvs=",
     "unpack": "file",
-    "tag": "/d/tern/20261227-063741-84aa050/Tern-1.0.5-linux-x86_64.tar.gz",
-    "version": "1.0.5"
+    "tag": "/d/tern/20261228-030442-d6485d8/Tern-1.0.6-linux-x86_64.tar.gz",
+    "version": "1.0.6"
   },
   "tern-macos": {
     "type": "fixed",
-    "url": "https://dl.stencil.so/builds/tern/20261227-063741-84aa050/Tern-1.0.5-macos-arm64.zip",
-    "sha256": "sha256-r2vZxOIuUvtatikDV45KkW9H/sNlWGIhtB7S43NhFSM=",
+    "url": "https://dl.stencil.so/builds/tern/20261228-030442-d6485d8/Tern-1.0.6-macos-arm64.zip",
+    "sha256": "sha256-gNQnpl3Ase03F6DwQAQ9XaGOQMSpJtWiKFGY8Gt9JIQ=",
     "unpack": "file",
-    "tag": "/d/tern/20261227-063741-84aa050/Tern-1.0.5-macos-arm64.zip",
-    "version": "1.0.5"
+    "tag": "/d/tern/20261228-030442-d6485d8/Tern-1.0.6-macos-arm64.zip",
+    "version": "1.0.6"
   },
   "turbo-clicker-linux": {
     "type": "fixed",
