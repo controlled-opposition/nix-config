@@ -17,6 +17,7 @@
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/tf2.nix
     ../../modules/nixos/flatpak.nix
+    ../../modules/nixos/virtualization.nix
     ./hardware.nix
   ];
 
@@ -24,6 +25,7 @@
     isNormalUser = true;
     description = "rick";
     extraGroups = [
+      "libvirtd"
       "networkmanager"
       "wheel"
     ];
