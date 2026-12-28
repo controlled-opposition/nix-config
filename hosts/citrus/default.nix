@@ -82,4 +82,9 @@
   programs.firefox.enable = true;
 
   system.stateVersion = "26.05";
+
+  nix.extraOptions = ''
+    !include /etc/nix/access-tokens.conf
+  '';
+
 }
