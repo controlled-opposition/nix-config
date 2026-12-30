@@ -8,6 +8,7 @@
     ../../modules/home/zoxide.nix
     ../../modules/home/vcs.nix
     ../../modules/home/dev-tools.nix
+    ../../modules/home/blood.nix
     ../../modules/home/pi.nix
   ];
 

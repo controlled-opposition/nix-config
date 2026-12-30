@@ -65,6 +65,14 @@ url = "github:quadrahq/quadra"
 url = "github:manic-systems/tack/v2.0.0"
 exclude_follow = ["nixpkgs"]
 
+[inputs.packages.blood-linux]
+url = "https://github.com/anomalyco/blood/releases/download/{tag}/blood-{version}-linux-x86_64.tar.gz"
+tag = "v{version}"
+
+[inputs.packages.blood-macos]
+url = "https://github.com/anomalyco/blood/releases/download/{tag}/blood-{version}-macos-arm64.tar.gz"
+tag = "v{version}"
+
 [inputs.packages.epic-games-launcher]
 url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.139.0%2Bg4a988bb/Linux/EpicGamesLauncher-x86_64.AppImage"
 

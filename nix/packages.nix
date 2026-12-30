@@ -28,6 +28,10 @@ let
     };
   epicVersion = builtins.match ".*/EGLv2/([0-9.]+)%2Bg([0-9a-f]+)/Linux/EpicGamesLauncher-x86_64[.]AppImage" inputs._meta.epic-games-launcher.url;
   allPackages = {
+    blood-bin = mkReleasePackage ../packages/blood-bin/package.nix {
+      x86_64-linux = "blood-linux";
+      aarch64-darwin = "blood-macos";
+    };
     epic-games-launcher = pkgs.callPackage ../packages/epic-games-launcher/package.nix {
       release = {
         version =

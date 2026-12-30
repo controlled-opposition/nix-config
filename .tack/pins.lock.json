@@ -1,5 +1,7 @@
 {
   "$declared": {
+    "blood-linux": "https://github.com/anomalyco/blood/releases/download/{tag}/blood-{version}-linux-x86_64.tar.gz",
+    "blood-macos": "https://github.com/anomalyco/blood/releases/download/{tag}/blood-{version}-macos-arm64.tar.gz",
     "bootvine": "git+https://codeberg.org/wvhulle/bootvine",
     "chaotic": "https://flakehub.com/f/chaotic-cx/nyx/*.tar.gz",
     "determinate": "https://flakehub.com/f/DeterminateSystems/determinate/*.tar.gz",
@@ -29,6 +31,22 @@
     "tern-linux": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-linux-x86_64.tar.gz",
     "tern-macos": "https://dl.stencil.so/builds/tern/{date}-{time}-{commit}/Tern-{version}-macos-arm64.zip",
     "turbo-clicker-linux": "https://github.com/heathcliff26/turbo-clicker/releases/download/{tag}/turbo-clicker_linux-amd64.tar.gz"
+  },
+  "blood-linux": {
+    "type": "fixed",
+    "url": "https://github.com/anomalyco/blood/releases/download/v0.0.27/blood-0.0.27-linux-x86_64.tar.gz",
+    "sha256": "sha256-z47YQkt6a/KEJcNGS6n01MAFvQo8QkoU32Euzg4oh4o=",
+    "unpack": "file",
+    "tag": "v0.0.27",
+    "version": "0.0.27"
+  },
+  "blood-macos": {
+    "type": "fixed",
+    "url": "https://github.com/anomalyco/blood/releases/download/v0.0.27/blood-0.0.27-macos-arm64.tar.gz",
+    "sha256": "sha256-zJXe4/ijHpNv51FKmSeNawSYy7cgeaEXs3ywhRXhzio=",
+    "unpack": "file",
+    "tag": "v0.0.27",
+    "version": "0.0.27"
   },
   "bootvine": {
     "type": "git",
