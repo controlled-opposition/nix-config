@@ -3,7 +3,6 @@
 ## Rules
 
 - Preserve unrelated working-tree changes.
-- Check for `.jj/` before running VCS commands; in a colocated Jujutsu repo, use `jj`, not `git` (status, diffs, commits, history).
 - Do not add code comments unless asked.
 - Do not add content to `README.md` (formatting is fine). Add other docs only when requested; link to config files instead of duplicating options or shortcuts.
 - Update `AGENTS.md` when hosts, layout, or validation commands change.
