@@ -3,65 +3,24 @@
 ## Rules
 
 - Preserve unrelated working-tree changes.
-- Do not add code comments unless asked.
-- Do not add content to `README.md` (formatting is fine). Add other docs only when requested; link to config files instead of duplicating options or shortcuts.
-- Update `AGENTS.md` when hosts, layout, or validation commands change.
 - Never activate a configuration on a different machine.
-- Do not weaken, disable, suppress, exclude, or remove validation rules to make an implementation pass without explicit user approval.
+- Do not weaken, disable, suppress, exclude, or remove validation rules without explicit user approval.
+- Do not add content to `README.md` (formatting is fine). Add other docs only when requested; link to config files instead of duplicating options or shortcuts.
+- Keep Pi credentials, sessions, and downloaded packages machine-local. Manage Pi settings with Home Manager, install executables with NixOS/nix-darwin/Home Manager, and add Pi extensions only when requested.
 
-## Layout
+## Workflows
 
-| Path                                                                                                                                                                                                               | Purpose                                                                                             |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| [`.tack/`](./.tack/)                                                                                                                                                                                               | Tack pins, lock, and generated Nix resolver imported by [`flake.nix`](./flake.nix)                  |
-| `nix/`                                                                                                                                                                                                             | Flake infrastructure (pkgs/overlays, packages, formatter, devShell, checks)                         |
-| `modules/common/`                                                                                                                                                                                                  | Shared NixOS + nix-darwin modules (no OS branching)                                                 |
-| `modules/nixos/`                                                                                                                                                                                                   | NixOS feature modules                                                                               |
-| `modules/darwin/`                                                                                                                                                                                                  | nix-darwin feature modules                                                                          |
-| `modules/home/`                                                                                                                                                                                                    | Home Manager feature modules                                                                        |
-| `hosts/`                                                                                                                                                                                                           | Host entrypoints (`citrus`, `rubus`, `malus`) and host-specific hardware/user/Home Manager settings |
-| `packages/<name>/package.nix`                                                                                                                                                                                      | Derivations for release artifacts pinned in Tack’s `packages` group                                 |
-| [`treefmt.toml`](./treefmt.toml), [`sgconfig.yml`](./sgconfig.yml), [`rules/`](./rules/), [`.nib.toml`](./.nib.toml), [`biome.json`](./biome.json), [`ruff.toml`](./ruff.toml), [`.nu-lint.toml`](./.nu-lint.toml) | Formatting, complexity, flatness, and language lint configs enforced by `nix flake check`           |
-| [`mise.toml`](./mise.toml), [`dotfiles/`](./dotfiles/)                                                                                                                                                             | Bash/zsh startup files and Ghostty, Starship, mise, and Pi configs                                  |
+- **Validate:** `mise run validate` (formats, lints, checks the flake, and evaluates all hosts without activating).
+- **Activate (matching machine only):** `mise run switch` (prefers [`nh`](https://github.com/nix-community/nh) without `sudo`). See [`mise.toml`](./mise.toml) and `hosts/`.
+- **Apply mise dotfiles:** switch first so Home Manager releases old links, inspect and back up conflicts, and avoid `--force` on unmanaged files:
 
-- Keep Pi credentials/sessions/downloaded packages machine-local.
-- Manage Pi settings with Home Manager; install executables with NixOS, nix-darwin, or Home Manager; add Pi extensions only when requested.
+  ```sh
+  mise trust ./mise.toml
+  mise bootstrap dotfiles apply --dry-run && mise bootstrap dotfiles apply
+  mise bootstrap dotfiles status
+  ```
 
-## Hosts
-
-| Host     | System config                | Home Manager user | System switch                 |
-| -------- | ---------------------------- | ----------------- | ----------------------------- |
-| `citrus` | `nixosConfigurations.citrus` | `rick`            | `nh os switch . -H citrus`    |
-| `rubus`  | `nixosConfigurations.rubus`  | `weasel`          | `nh os switch . -H rubus`     |
-| `malus`  | `darwinConfigurations.malus` | `everick`         | `nh darwin switch . -H malus` |
-
-## Validate
-
-Run `mise run validate` from the repository root. The task in [`mise.toml`](./mise.toml) formats and lints the repository, checks the flake, and evaluates every host's system and Home Manager configurations without activating them.
-
-## Activate (matching machine only)
-
-Run `mise run switch` (or the switch command in the **Hosts** table; prefer [`nh`](https://github.com/nix-community/nh) without `sudo`) to activate the system and Home Manager together, then apply mise dotfiles.
-
-### Apply mise dotfiles
-
-Switch the system first so Home Manager releases old links. Inspect and back up conflicts before applying. Avoid `--force` on unmanaged files. (`mise install` alone does not apply dotfiles.)
-
-```sh
-mise trust ./mise.toml
-mise bootstrap dotfiles apply --dry-run && mise bootstrap dotfiles apply
-mise bootstrap dotfiles status
-```
-
-## Update dependencies
-
-1. `tack look` to preview pin updates.
-2. `mise run bump` updates all Tack pins. Use `nix run .#update` for package pins only; it also runs the [Epic Games Launcher update hook](./packages/epic-games-launcher/package.nix) to resolve the download redirect before Tack locks the versioned URL. For other selected pins, run `tack update <pins...>`, updating both platform pins together for multi-platform packages.
-3. Review [`.tack/pins.toml`](./.tack/pins.toml) and [`.tack/pins.lock.json`](./.tack/pins.lock.json) diffs, then run **Validate**.
-
-If Tack is not installed or its version differs from the repository pin, use `nix run .#tack -- <command>`.
-
-When changing the Tack version in [`.tack/pins.toml`](./.tack/pins.toml), update the `tack` pin and refresh the resolver with `nix run .#tack -- init --resolver` so it is generated by the newly pinned version.
+- **Update Tack pins:** run `tack look` to preview, `mise run bump` for all pins, or `nix run .#update` for package pins only (runs the [Epic Games Launcher update hook](./packages/epic-games-launcher/package.nix)). For selected pins, run `tack update <pins...>` (update both platform pins together). Use `nix run .#tack -- <command>` if `tack` is missing or version-mismatched. After changing the `tack` pin in [`.tack/pins.toml`](./.tack/pins.toml), run `nix run .#tack -- init --resolver`.
 
 ## Commits and PRs
 
